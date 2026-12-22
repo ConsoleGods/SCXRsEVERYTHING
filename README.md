@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.0.0.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.1.0.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -23,4 +23,8 @@ Neon Plains, Storm Forest, Volt Desert.
 `/scxr ignite <pos>` lights a portal in a valid frame (op level 2).
 
 ## Building from source
-JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.0.0.jar`; `./gradlew runClient` launches a dev client.
+JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.1.0.jar`; `./gradlew runClient` launches a dev client.
+
+## 1.1.0
+- The sun is replaced by an animated black hole (event horizon, photon ring, spinning accretion disk). Client-side, works in the Overworld and the Scxr Realm.
+- Fixed trees in the Scxr Realm spawning on top of each other.
