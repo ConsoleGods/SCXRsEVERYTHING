@@ -14,7 +14,11 @@ public enum ModArmorMaterials implements ArmorMaterial {
     SCXRITE("scxrite", 36, new int[]{3, 8, 6, 3}, 20, SoundEvents.ARMOR_EQUIP_NETHERITE, 3.0F, 0.1F,
             () -> Ingredient.of(ModItems.SCXRITE_INGOT.get())),
     SHOCK_COLLAR("shock_collar", 30, new int[]{3, 0, 0, 0}, 25, SoundEvents.ARMOR_EQUIP_CHAIN, 2.0F, 0.0F,
-            () -> Ingredient.of(ModItems.SCXRITE_INGOT.get()));
+            () -> Ingredient.of(ModItems.SCXRITE_INGOT.get())),
+    BUNNY("bunny", 60, new int[]{5, 10, 8, 5}, 30, SoundEvents.ARMOR_EQUIP_LEATHER, 5.0F, 0.1F,
+            () -> Ingredient.of(ModItems.SCXRITY_GEM.get())),
+    MAID("maid", 60, new int[]{5, 13, 8, 5}, 30, SoundEvents.ARMOR_EQUIP_LEATHER, 5.0F, 0.15F,
+            () -> Ingredient.of(ModItems.SCXRITY_GEM.get()));
 
     private static final int[] BASE_DURABILITY = {11, 16, 15, 13};
 

@@ -39,4 +39,15 @@ public class ModItems {
     public static final RegistryObject<Item> SCXRITY_BLADE = ITEMS.register("scxrity_blade", () -> new ScxrityBladeItem(ModTiers.SCXRITY, 3, -2.2F, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> VOLTCRUSHER_HAMMER = ITEMS.register("voltcrusher_hammer", () -> new VoltcrusherHammerItem(ModTiers.SCXRITE, 7, -3.4F, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> STATIC_STAFF = ITEMS.register("static_staff", () -> new StaticStaffItem(new Item.Properties().durability(520).rarity(Rarity.EPIC).fireResistant()));
+
+    // ---- drops of Lord Scxr, the 37th sin ----
+    public static final RegistryObject<Item> USELESSNESS_ESSENCE = ITEMS.register("uselessness_essence", () -> new LoreItem(new Item.Properties().rarity(Rarity.UNCOMMON).fireResistant()));
+    public static final RegistryObject<Item> THIRTY_SEVEN_SINS_SWORD = ITEMS.register("thirty_seven_sins_sword", () -> new SinsSwordItem(ModTiers.SCXRITY, 31, -2.0F, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> BUNNY_EARS = ITEMS.register("reverse_bunny_ears", () -> new CostumeItem(ModArmorMaterials.BUNNY, ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> BUNNY_TOP = ITEMS.register("reverse_bunny_top", () -> new CostumeItem(ModArmorMaterials.BUNNY, ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> BUNNY_TIGHTS = ITEMS.register("reverse_bunny_tights", () -> new CostumeItem(ModArmorMaterials.BUNNY, ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> BUNNY_HEELS = ITEMS.register("reverse_bunny_boots", () -> new CostumeItem(ModArmorMaterials.BUNNY, ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> MAID_DRESS = ITEMS.register("maid_dress", () -> new CostumeItem(ModArmorMaterials.MAID, ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> STAR_FIGHTER_PILLOW = ITEMS.register("star_fighter_pillow", () -> new BodyPillowItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> LORD_SCXR_SPAWN_EGG = ITEMS.register("lord_scxr_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.LORD_SCXR, 0x0B0710, 0xD11A3A, new Item.Properties()));
 }

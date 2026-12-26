@@ -3,6 +3,7 @@ package com.scxr.everything;
 import com.scxr.everything.pipeslop.PipeSlopNetwork;
 import com.scxr.everything.registry.ModBlocks;
 import com.scxr.everything.registry.ModCreativeTabs;
+import com.scxr.everything.registry.ModEntities;
 import com.scxr.everything.registry.ModItems;
 import com.scxr.everything.registry.ModSounds;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -19,6 +20,7 @@ public class ScxrsEverything {
         ModItems.ITEMS.register(bus);
         ModCreativeTabs.TABS.register(bus);
         ModSounds.SOUNDS.register(bus);
+        ModEntities.ENTITIES.register(bus);
         PipeSlopNetwork.register();
     }
 }
