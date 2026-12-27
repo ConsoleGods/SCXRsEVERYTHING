@@ -70,6 +70,8 @@ public class LordScxrEntity extends Monster {
     private static final float MAX_HIT = 80.0F;
     private static final double WAKE_RANGE = 16.0;
     private static final double LEASH = 64.0;
+    /** He only gives up (heals and sleeps) after nobody has been near him for this long: 5 minutes. */
+    private static final int GIVE_UP_TICKS = 20 * 60 * 5;
     private static final int DEATH_TICKS = 70;
     private static final ParticleOptions RED = new DustParticleOptions(new Vector3f(0.95F, 0.05F, 0.12F), 1.6F);
     private static final ParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.55F, 0.12F, 0.95F), 1.5F);
@@ -81,9 +83,8 @@ public class LordScxrEntity extends Monster {
     public int attackStart;
     private int attackTick;
     private int cooldown = 40;
-    private int idleTicks;
-    /** Set when he was saved mid-fight (everyone died or left): the fight starts over. */
-    private boolean resetFight;
+    /** World time when somebody was last around to fight him. Saved, so it also counts while the arena is unloaded. */
+    private long lastFight = -1;
     private Attack last = Attack.NONE;
     @Nullable
     private BlockPos home;
@@ -144,11 +145,6 @@ public class LordScxrEntity extends Monster {
         super.customServerAiStep();
         ServerLevel level = (ServerLevel) this.level();
         if (this.home == null) this.home = this.blockPosition();
-        if (this.resetFight) {
-            this.resetFight = false;
-            this.fallAsleep(level);
-            return;
-        }
 
         if (!this.isAwake()) {
             this.getNavigation().stop();
@@ -161,10 +157,11 @@ public class LordScxrEntity extends Monster {
         LivingEntity target = this.getTarget();
         if (target == null) {
             if (this.getAttack() != Attack.NONE && this.getAttack() != Attack.AWAKEN) this.startAttack(Attack.NONE);
-            if (++this.idleTicks > 400) this.fallAsleep(level);
+            if (this.lastFight < 0) this.lastFight = level.getGameTime();
+            if (level.getGameTime() - this.lastFight > GIVE_UP_TICKS) this.fallAsleep(level);
             if (this.getAttack() == Attack.NONE) return;
         } else {
-            this.idleTicks = 0;
+            this.lastFight = level.getGameTime();
         }
 
         Attack attack = this.getAttack();
@@ -197,7 +194,11 @@ public class LordScxrEntity extends Monster {
     private void pickTarget(ServerLevel level) {
         LivingEntity t = this.getTarget();
         boolean bad = t == null || !t.isAlive() || t.distanceToSqr(this) > LEASH * LEASH || (t instanceof Player && !isPrey(t)) || t.level() != level;
-        if (bad) this.setTarget(level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), LEASH, LordScxrEntity::isPrey));
+        if (!bad) return;
+        Player next = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), LEASH, LordScxrEntity::isPrey);
+        // Creative players can't be hurt, but once the fight has started he still fights them.
+        if (next == null) next = level.getNearestPlayer(this.getX(), this.getY(), this.getZ(), LEASH, e -> e instanceof Player p && p.isAlive() && !p.isSpectator());
+        this.setTarget(next);
     }
 
     private Attack chooseAttack(LivingEntity target, double dist) {
@@ -217,7 +218,7 @@ public class LordScxrEntity extends Monster {
 
     private void awaken() {
         this.entityData.set(AWAKE, true);
-        this.idleTicks = 0;
+        this.lastFight = this.level().getGameTime();
         this.startAttack(Attack.AWAKEN);
         ServerLevel level = (ServerLevel) this.level();
         for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(this) < 48 * 48)) {
@@ -237,7 +238,6 @@ public class LordScxrEntity extends Monster {
         this.startAttack(Attack.NONE);
         this.bossBar.removeAllPlayers();
         this.bossBar.setColor(BossEvent.BossBarColor.PURPLE);
-        this.idleTicks = 0;
         if (this.home != null) {
             this.smoke(level);
             this.teleportTo(this.home.getX() + 0.5, this.home.getY(), this.home.getZ() + 0.5);
@@ -560,6 +560,7 @@ public class LordScxrEntity extends Monster {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Awake", this.isAwake());
         tag.putBoolean("Enraged", this.isEnraged());
+        tag.putLong("LastFight", this.lastFight);
         if (this.home != null) tag.put("Home", NbtUtils.writeBlockPos(this.home));
     }
 
@@ -568,7 +569,7 @@ public class LordScxrEntity extends Monster {
         super.readAdditionalSaveData(tag);
         this.entityData.set(AWAKE, tag.getBoolean("Awake"));
         this.entityData.set(ENRAGED, tag.getBoolean("Enraged"));
-        this.resetFight = this.isAwake() && this.getHealth() > 0;
+        this.lastFight = tag.contains("LastFight") ? tag.getLong("LastFight") : -1;
         if (this.isEnraged()) this.bossBar.setColor(BossEvent.BossBarColor.RED);
         if (tag.contains("Home")) this.home = NbtUtils.readBlockPos(tag.getCompound("Home"));
         if (this.hasCustomName()) this.bossBar.setName(this.getDisplayName());
