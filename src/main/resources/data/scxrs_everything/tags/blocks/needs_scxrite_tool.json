@@ -1,6 +1,7 @@
 {
-  "replace": false,
-  "values": [
-    "scxrs_everything:scxrity_oreity"
-  ]
+ "replace": false,
+ "values": [
+  "scxrs_everything:scxrity_oreity",
+  "scxrs_everything:deepslate_scxrity_oreity"
+ ]
 }

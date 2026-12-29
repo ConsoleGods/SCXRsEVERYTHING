@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.3.0.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.3.1.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -46,7 +46,7 @@ Neon Plains, Storm Forest, Volt Desert.
 `/scxr ignite <pos>` lights a portal in a valid frame (op level 2).
 
 ## Building from source
-JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.3.0.jar`; `./gradlew runClient` launches a dev client.
+JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.3.1.jar`; `./gradlew runClient` launches a dev client.
 
 ## 1.1.0
 - The sun is replaced by an animated black hole (event horizon, photon ring, spinning accretion disk). Client-side, works in the Overworld and the Scxr Realm.
@@ -62,3 +62,6 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.3.0.j
 
 ## 1.3.0
 - New: Captain 47, Pipe Deckhands, Artifact of the 37th Pipe, Cobble Gen Sword.
+
+## 1.3.1
+- Ores in the Scxr Realm now match the rock around them: coal, iron, copper, gold, redstone, lapis and diamond have Scxr Stone versions, and Shockite Ore and Scxrity Oreity have deepslate versions. Realm chunks from older versions switch over when they load.

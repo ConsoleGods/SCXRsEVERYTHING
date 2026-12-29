@@ -27,6 +27,21 @@ public class ModBlocks {
     public static final RegistryObject<Block> SCXRITY_OREITY = reg("scxrity_oreity", () ->
             new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.DIAMOND_ORE).strength(7.5F, 9.0F).lightLevel(s -> 9), UniformInt.of(8, 14)));
 
+    // the same two inside the realm's deepslate layer
+    public static final RegistryObject<Block> DEEPSLATE_SHOCKITE_ORE = reg("deepslate_shockite_ore", () ->
+            new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE).lightLevel(s -> 5), UniformInt.of(2, 5)));
+    public static final RegistryObject<Block> DEEPSLATE_SCXRITY_OREITY = reg("deepslate_scxrity_oreity", () ->
+            new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_DIAMOND_ORE).strength(8.5F, 9.0F).lightLevel(s -> 9), UniformInt.of(8, 14)));
+
+    // ---- vanilla ores set in Scxr Stone ----
+    public static final RegistryObject<Block> SCXR_COAL_ORE = reg("scxr_coal_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.COAL_ORE), UniformInt.of(0, 2)));
+    public static final RegistryObject<Block> SCXR_IRON_ORE = reg("scxr_iron_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+    public static final RegistryObject<Block> SCXR_COPPER_ORE = reg("scxr_copper_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.COPPER_ORE)));
+    public static final RegistryObject<Block> SCXR_GOLD_ORE = reg("scxr_gold_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.GOLD_ORE)));
+    public static final RegistryObject<Block> SCXR_REDSTONE_ORE = reg("scxr_redstone_ore", () -> new RedStoneOreBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_ORE)));
+    public static final RegistryObject<Block> SCXR_LAPIS_ORE = reg("scxr_lapis_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.LAPIS_ORE), UniformInt.of(2, 5)));
+    public static final RegistryObject<Block> SCXR_DIAMOND_ORE = reg("scxr_diamond_ore", () -> new DropExperienceBlock(BlockBehaviour.Properties.copy(Blocks.DIAMOND_ORE), UniformInt.of(3, 7)));
+
     // ---- storage / utility ----
     public static final RegistryObject<Block> SCXRITE_BLOCK = reg("scxrite_block", () ->
             new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).strength(6.0F, 8.0F)));

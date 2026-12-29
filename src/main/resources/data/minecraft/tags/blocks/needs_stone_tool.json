@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "scxrs_everything:scxr_iron_ore",
+  "scxrs_everything:scxr_copper_ore",
+  "scxrs_everything:scxr_lapis_ore"
+ ]
+}

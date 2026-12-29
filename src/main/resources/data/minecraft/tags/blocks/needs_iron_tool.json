@@ -1,11 +1,15 @@
 {
-  "replace": false,
-  "values": [
-    "scxrs_everything:scxrite_ore",
-    "scxrs_everything:deepslate_scxrite_ore",
-    "scxrs_everything:shockite_ore",
-    "scxrs_everything:scxrite_block",
-    "scxrs_everything:shockite_block",
-    "scxrs_everything:scxrite_frame"
-  ]
+ "replace": false,
+ "values": [
+  "scxrs_everything:scxrite_ore",
+  "scxrs_everything:deepslate_scxrite_ore",
+  "scxrs_everything:shockite_ore",
+  "scxrs_everything:scxrite_block",
+  "scxrs_everything:shockite_block",
+  "scxrs_everything:scxrite_frame",
+  "scxrs_everything:scxr_gold_ore",
+  "scxrs_everything:scxr_redstone_ore",
+  "scxrs_everything:scxr_diamond_ore",
+  "scxrs_everything:deepslate_shockite_ore"
+ ]
 }

@@ -1,7 +1,7 @@
 {
-  "variants": {
-    "": {
-      "model": "scxrs_everything:block/scxrity_oreity"
-    }
+ "variants": {
+  "": {
+   "model": "scxrs_everything:block/scxrity_oreity"
   }
+ }
 }

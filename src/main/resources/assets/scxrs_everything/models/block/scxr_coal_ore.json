@@ -1,0 +1,8 @@
+{
+ "parent": "scxrs_everything:block/layered_ore",
+ "textures": {
+  "side": "scxrs_everything:block/scxr_stone",
+  "end": "scxrs_everything:block/scxr_stone",
+  "overlay": "scxrs_everything:block/ore_overlay_coal"
+ }
+}

@@ -93,5 +93,14 @@
   "tooltip.scxrs_everything.cobble_gen_sword.3": "Right-click: fire a spread of cobblestone",
   "tooltip.scxrs_everything.cobble_gen_sword.4": "Sneak + right-click: generator on/off",
   "message.scxrs_everything.cobble_gen.on": "Cobble generator: ON",
-  "message.scxrs_everything.cobble_gen.off": "Cobble generator: OFF"
+  "message.scxrs_everything.cobble_gen.off": "Cobble generator: OFF",
+  "block.scxrs_everything.scxr_coal_ore": "Scxr Coal Ore",
+  "block.scxrs_everything.scxr_iron_ore": "Scxr Iron Ore",
+  "block.scxrs_everything.scxr_copper_ore": "Scxr Copper Ore",
+  "block.scxrs_everything.scxr_gold_ore": "Scxr Gold Ore",
+  "block.scxrs_everything.scxr_redstone_ore": "Scxr Redstone Ore",
+  "block.scxrs_everything.scxr_lapis_ore": "Scxr Lapis Lazuli Ore",
+  "block.scxrs_everything.scxr_diamond_ore": "Scxr Diamond Ore",
+  "block.scxrs_everything.deepslate_shockite_ore": "Deepslate Shockite Ore",
+  "block.scxrs_everything.deepslate_scxrity_oreity": "Deepslate Scxrity Oreity"
 }
