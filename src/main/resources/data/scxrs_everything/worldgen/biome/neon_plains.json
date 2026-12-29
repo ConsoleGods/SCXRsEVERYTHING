@@ -47,6 +47,18 @@
         "weight": 5,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "scxrs_everything:pipe_deckhand",
+        "weight": 70,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
+        "type": "scxrs_everything:captain_47",
+        "weight": 45,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "creature": [

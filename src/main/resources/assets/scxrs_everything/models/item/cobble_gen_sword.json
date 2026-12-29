@@ -1,0 +1,3138 @@
+{
+ "gui_light": "front",
+ "textures": {
+  "water": "scxrs_everything:item/pipe/water",
+  "lava": "minecraft:block/lava_still",
+  "cobble": "minecraft:block/cobblestone",
+  "stone": "minecraft:block/stone",
+  "obsidian": "minecraft:block/obsidian",
+  "particle": "minecraft:block/cobblestone"
+ },
+ "elements": [
+  {
+   "from": [
+    5.4,
+    5,
+    7.3
+   ],
+   "to": [
+    8,
+    21,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      16
+     ],
+     "texture": "#water"
+    },
+    "south": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      16
+     ],
+     "texture": "#water"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      0,
+      8.7,
+      16
+     ],
+     "texture": "#water"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      0,
+      8.7,
+      16
+     ],
+     "texture": "#water"
+    },
+    "up": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      1.4
+     ],
+     "texture": "#water"
+    },
+    "down": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      1.4
+     ],
+     "texture": "#water"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    8,
+    5,
+    7.3
+   ],
+   "to": [
+    10.6,
+    21,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      16
+     ],
+     "texture": "#lava"
+    },
+    "south": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      16
+     ],
+     "texture": "#lava"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      0,
+      8.7,
+      16
+     ],
+     "texture": "#lava"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      0,
+      8.7,
+      16
+     ],
+     "texture": "#lava"
+    },
+    "up": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      1.4
+     ],
+     "texture": "#lava"
+    },
+    "down": {
+     "uv": [
+      6.7,
+      0,
+      9.3,
+      1.4
+     ],
+     "texture": "#lava"
+    }
+   },
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    4.9,
+    4.8,
+    7.55
+   ],
+   "to": [
+    5.4,
+    21.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    10.6,
+    4.8,
+    7.55
+   ],
+   "to": [
+    11.1,
+    21.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      16
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.0,
+    21,
+    7.3
+   ],
+   "to": [
+    8,
+    25,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      7,
+      9.0,
+      11
+     ],
+     "texture": "#water"
+    },
+    "south": {
+     "uv": [
+      7.0,
+      7,
+      9.0,
+      11
+     ],
+     "texture": "#water"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      7,
+      8.7,
+      11
+     ],
+     "texture": "#water"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      7,
+      8.7,
+      11
+     ],
+     "texture": "#water"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      0,
+      9.0,
+      1.4
+     ],
+     "texture": "#water"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      0,
+      9.0,
+      1.4
+     ],
+     "texture": "#water"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    8,
+    21,
+    7.3
+   ],
+   "to": [
+    10.0,
+    25,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.0,
+      7,
+      9.0,
+      11
+     ],
+     "texture": "#lava"
+    },
+    "south": {
+     "uv": [
+      7.0,
+      7,
+      9.0,
+      11
+     ],
+     "texture": "#lava"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      7,
+      8.7,
+      11
+     ],
+     "texture": "#lava"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      7,
+      8.7,
+      11
+     ],
+     "texture": "#lava"
+    },
+    "up": {
+     "uv": [
+      7.0,
+      0,
+      9.0,
+      1.4
+     ],
+     "texture": "#lava"
+    },
+    "down": {
+     "uv": [
+      7.0,
+      0,
+      9.0,
+      1.4
+     ],
+     "texture": "#lava"
+    }
+   },
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    5.5,
+    20.8,
+    7.55
+   ],
+   "to": [
+    6.0,
+    25.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      6.8,
+      8.25,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      6.8,
+      8.25,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.55,
+      6.8,
+      8.45,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.55,
+      6.8,
+      8.45,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    10.0,
+    20.8,
+    7.55
+   ],
+   "to": [
+    10.5,
+    25.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      6.8,
+      8.25,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      6.8,
+      8.25,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.55,
+      6.8,
+      8.45,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.55,
+      6.8,
+      8.45,
+      11.2
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.7,
+    25,
+    7.3
+   ],
+   "to": [
+    8,
+    28,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.35,
+      4,
+      8.65,
+      7
+     ],
+     "texture": "#water"
+    },
+    "south": {
+     "uv": [
+      7.35,
+      4,
+      8.65,
+      7
+     ],
+     "texture": "#water"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      4,
+      8.7,
+      7
+     ],
+     "texture": "#water"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      4,
+      8.7,
+      7
+     ],
+     "texture": "#water"
+    },
+    "up": {
+     "uv": [
+      7.35,
+      0,
+      8.65,
+      1.4
+     ],
+     "texture": "#water"
+    },
+    "down": {
+     "uv": [
+      7.35,
+      0,
+      8.65,
+      1.4
+     ],
+     "texture": "#water"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    8,
+    25,
+    7.3
+   ],
+   "to": [
+    9.3,
+    28,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.35,
+      4,
+      8.65,
+      7
+     ],
+     "texture": "#lava"
+    },
+    "south": {
+     "uv": [
+      7.35,
+      4,
+      8.65,
+      7
+     ],
+     "texture": "#lava"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      4,
+      8.7,
+      7
+     ],
+     "texture": "#lava"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      4,
+      8.7,
+      7
+     ],
+     "texture": "#lava"
+    },
+    "up": {
+     "uv": [
+      7.35,
+      0,
+      8.65,
+      1.4
+     ],
+     "texture": "#lava"
+    },
+    "down": {
+     "uv": [
+      7.35,
+      0,
+      8.65,
+      1.4
+     ],
+     "texture": "#lava"
+    }
+   },
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    6.2,
+    24.8,
+    7.55
+   ],
+   "to": [
+    6.7,
+    28.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      3.8,
+      8.25,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      3.8,
+      8.25,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.55,
+      3.8,
+      8.45,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.55,
+      3.8,
+      8.45,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    9.3,
+    24.8,
+    7.55
+   ],
+   "to": [
+    9.8,
+    28.2,
+    8.45
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.75,
+      3.8,
+      8.25,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      7.75,
+      3.8,
+      8.25,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.55,
+      3.8,
+      8.45,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.55,
+      3.8,
+      8.45,
+      7.2
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      7.75,
+      0,
+      8.25,
+      0.9
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.75,
+    4.95,
+    6.75
+   ],
+   "to": [
+    9.25,
+    7.45,
+    9.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.75,
+      8.55,
+      9.25,
+      11.05
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      6.75,
+      8.55,
+      9.25,
+      11.05
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      6.75,
+      8.55,
+      9.25,
+      11.05
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      6.75,
+      8.55,
+      9.25,
+      11.05
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      6.75,
+      0,
+      9.25,
+      2.5
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      6.75,
+      0,
+      9.25,
+      2.5
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     6.2,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.84,
+    8.24,
+    6.84
+   ],
+   "to": [
+    9.16,
+    10.56,
+    9.16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.84,
+      5.44,
+      9.16,
+      7.76
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      6.84,
+      5.44,
+      9.16,
+      7.76
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      6.84,
+      5.44,
+      9.16,
+      7.76
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      6.84,
+      5.44,
+      9.16,
+      7.76
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      6.84,
+      0,
+      9.16,
+      2.32
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      6.84,
+      0,
+      9.16,
+      2.32
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9.4,
+     8
+    ],
+    "axis": "z",
+    "angle": -22.5
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.93,
+    11.53,
+    6.93
+   ],
+   "to": [
+    9.07,
+    13.67,
+    9.07
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.93,
+      2.33,
+      9.07,
+      4.47
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      6.93,
+      2.33,
+      9.07,
+      4.47
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      6.93,
+      2.33,
+      9.07,
+      4.47
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      6.93,
+      2.33,
+      9.07,
+      4.47
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      6.93,
+      0,
+      9.07,
+      2.14
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      6.93,
+      0,
+      9.07,
+      2.14
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     12.6,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    7.02,
+    14.82,
+    7.02
+   ],
+   "to": [
+    8.98,
+    16.78,
+    8.98
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.02,
+      14.04,
+      8.98,
+      16.0
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      7.02,
+      14.04,
+      8.98,
+      16.0
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      7.02,
+      14.04,
+      8.98,
+      16.0
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      7.02,
+      14.04,
+      8.98,
+      16.0
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      7.02,
+      0,
+      8.98,
+      1.96
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      7.02,
+      0,
+      8.98,
+      1.96
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     15.8,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    7.11,
+    18.11,
+    7.11
+   ],
+   "to": [
+    8.89,
+    19.89,
+    8.89
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.11,
+      12.11,
+      8.89,
+      13.89
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      7.11,
+      12.11,
+      8.89,
+      13.89
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      7.11,
+      12.11,
+      8.89,
+      13.89
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      7.11,
+      12.11,
+      8.89,
+      13.89
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      7.11,
+      0,
+      8.89,
+      1.78
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      7.11,
+      0,
+      8.89,
+      1.78
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     19.0,
+     8
+    ],
+    "axis": "z",
+    "angle": -22.5
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    7.2,
+    21.4,
+    7.2
+   ],
+   "to": [
+    8.8,
+    23.0,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2,
+      9.0,
+      8.8,
+      10.6
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      7.2,
+      9.0,
+      8.8,
+      10.6
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      7.2,
+      9.0,
+      8.8,
+      10.6
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      7.2,
+      9.0,
+      8.8,
+      10.6
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      7.2,
+      0,
+      8.8,
+      1.6
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      7.2,
+      0,
+      8.8,
+      1.6
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     22.2,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    7.55,
+    5,
+    7.1
+   ],
+   "to": [
+    8.45,
+    27.5,
+    8.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      16
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      16
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      7.1,
+      0,
+      8.9,
+      16
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      7.1,
+      0,
+      8.9,
+      16
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      1.8
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      1.8
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.5,
+    26.6,
+    7.2
+   ],
+   "to": [
+    9.5,
+    29.6,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.5,
+      2.4,
+      9.5,
+      5.4
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      6.5,
+      2.4,
+      9.5,
+      5.4
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      7.2,
+      2.4,
+      8.8,
+      5.4
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      7.2,
+      2.4,
+      8.8,
+      5.4
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      1.6
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      6.5,
+      0,
+      9.5,
+      1.6
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     28.1,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    7.2,
+    27.3,
+    7.0
+   ],
+   "to": [
+    8.8,
+    28.9,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.2,
+      3.1,
+      8.8,
+      4.7
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      7.2,
+      3.1,
+      8.8,
+      4.7
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      7.0,
+      3.1,
+      9.0,
+      4.7
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      7.0,
+      3.1,
+      9.0,
+      4.7
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      7.2,
+      0,
+      8.8,
+      2.0
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      7.2,
+      0,
+      8.8,
+      2.0
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     28.1,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    1.4,
+    2.2,
+    6.4
+   ],
+   "to": [
+    14.6,
+    3.6,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.4,
+      12.4,
+      14.6,
+      13.8
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      1.4,
+      12.4,
+      14.6,
+      13.8
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      6.4,
+      12.4,
+      9.6,
+      13.8
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      6.4,
+      12.4,
+      9.6,
+      13.8
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      1.4,
+      0,
+      14.6,
+      3.2
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      1.4,
+      0,
+      14.6,
+      3.2
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    1.1,
+    3.6,
+    6.2
+   ],
+   "to": [
+    5.4,
+    4.4,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      11.6,
+      10.15,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      11.6,
+      10.15,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      11.6,
+      9.8,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      11.6,
+      9.8,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      3.6
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      3.6
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    1.1,
+    4.4,
+    6.2
+   ],
+   "to": [
+    5.4,
+    6.6,
+    6.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    1.1,
+    4.4,
+    9.2
+   ],
+   "to": [
+    5.4,
+    6.6,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    1.1,
+    4.4,
+    6.8
+   ],
+   "to": [
+    1.7,
+    6.6,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      9.4,
+      9.2,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      9.4,
+      9.2,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      7.7,
+      0,
+      8.3,
+      2.4
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      7.7,
+      0,
+      8.3,
+      2.4
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    1.7,
+    4.4,
+    6.8
+   ],
+   "to": [
+    5.4,
+    6.1,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.15,
+      9.9,
+      9.85,
+      11.6
+     ],
+     "texture": "#water"
+    },
+    "south": {
+     "uv": [
+      6.15,
+      9.9,
+      9.85,
+      11.6
+     ],
+     "texture": "#water"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      9.9,
+      9.2,
+      11.6
+     ],
+     "texture": "#water"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      9.9,
+      9.2,
+      11.6
+     ],
+     "texture": "#water"
+    },
+    "up": {
+     "uv": [
+      6.15,
+      0,
+      9.85,
+      2.4
+     ],
+     "texture": "#water"
+    },
+    "down": {
+     "uv": [
+      6.15,
+      0,
+      9.85,
+      2.4
+     ],
+     "texture": "#water"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    0.6,
+    1.0,
+    7.3
+   ],
+   "to": [
+    1.5,
+    3.2,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.55,
+      12.8,
+      8.45,
+      15.0
+     ],
+     "texture": "#water"
+    },
+    "south": {
+     "uv": [
+      7.55,
+      12.8,
+      8.45,
+      15.0
+     ],
+     "texture": "#water"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      12.8,
+      8.7,
+      15.0
+     ],
+     "texture": "#water"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      12.8,
+      8.7,
+      15.0
+     ],
+     "texture": "#water"
+    },
+    "up": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      1.4
+     ],
+     "texture": "#water"
+    },
+    "down": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      1.4
+     ],
+     "texture": "#water"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    10.6,
+    3.6,
+    6.2
+   ],
+   "to": [
+    14.9,
+    4.4,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      11.6,
+      10.15,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      11.6,
+      10.15,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      11.6,
+      9.8,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      11.6,
+      9.8,
+      12.4
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      3.6
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      3.6
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    10.6,
+    4.4,
+    6.2
+   ],
+   "to": [
+    14.9,
+    6.6,
+    6.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    10.6,
+    4.4,
+    9.2
+   ],
+   "to": [
+    14.9,
+    6.6,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      5.85,
+      9.4,
+      10.15,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      5.85,
+      0,
+      10.15,
+      0.6
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    14.3,
+    4.4,
+    6.8
+   ],
+   "to": [
+    14.9,
+    6.6,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      7.7,
+      9.4,
+      8.3,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      9.4,
+      9.2,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      9.4,
+      9.2,
+      11.6
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      7.7,
+      0,
+      8.3,
+      2.4
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      7.7,
+      0,
+      8.3,
+      2.4
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    10.6,
+    4.4,
+    6.8
+   ],
+   "to": [
+    14.3,
+    6.1,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.15,
+      9.9,
+      9.85,
+      11.6
+     ],
+     "texture": "#lava"
+    },
+    "south": {
+     "uv": [
+      6.15,
+      9.9,
+      9.85,
+      11.6
+     ],
+     "texture": "#lava"
+    },
+    "east": {
+     "uv": [
+      6.8,
+      9.9,
+      9.2,
+      11.6
+     ],
+     "texture": "#lava"
+    },
+    "west": {
+     "uv": [
+      6.8,
+      9.9,
+      9.2,
+      11.6
+     ],
+     "texture": "#lava"
+    },
+    "up": {
+     "uv": [
+      6.15,
+      0,
+      9.85,
+      2.4
+     ],
+     "texture": "#lava"
+    },
+    "down": {
+     "uv": [
+      6.15,
+      0,
+      9.85,
+      2.4
+     ],
+     "texture": "#lava"
+    }
+   },
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    14.5,
+    1.0,
+    7.3
+   ],
+   "to": [
+    15.4,
+    3.2,
+    8.7
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.55,
+      12.8,
+      8.45,
+      15.0
+     ],
+     "texture": "#lava"
+    },
+    "south": {
+     "uv": [
+      7.55,
+      12.8,
+      8.45,
+      15.0
+     ],
+     "texture": "#lava"
+    },
+    "east": {
+     "uv": [
+      7.3,
+      12.8,
+      8.7,
+      15.0
+     ],
+     "texture": "#lava"
+    },
+    "west": {
+     "uv": [
+      7.3,
+      12.8,
+      8.7,
+      15.0
+     ],
+     "texture": "#lava"
+    },
+    "up": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      1.4
+     ],
+     "texture": "#lava"
+    },
+    "down": {
+     "uv": [
+      7.55,
+      0,
+      8.45,
+      1.4
+     ],
+     "texture": "#lava"
+    }
+   },
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15,
+    "ambient_occlusion": false
+   },
+   "shade": false
+  },
+  {
+   "from": [
+    5.9,
+    1.2,
+    5.9
+   ],
+   "to": [
+    10.1,
+    5.2,
+    10.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.9,
+      10.8,
+      10.1,
+      14.8
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      5.9,
+      10.8,
+      10.1,
+      14.8
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      5.9,
+      10.8,
+      10.1,
+      14.8
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      5.9,
+      10.8,
+      10.1,
+      14.8
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      5.9,
+      0,
+      10.1,
+      4.2
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      5.9,
+      0,
+      10.1,
+      4.2
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     3.2,
+     8
+    ],
+    "axis": "z",
+    "angle": 45
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.9,
+    2.1,
+    5.6
+   ],
+   "to": [
+    9.1,
+    4.3,
+    10.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.9,
+      11.7,
+      9.1,
+      13.9
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      6.9,
+      11.7,
+      9.1,
+      13.9
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      5.6,
+      11.7,
+      10.4,
+      13.9
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      5.6,
+      11.7,
+      10.4,
+      13.9
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      6.9,
+      0,
+      9.1,
+      4.8
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      6.9,
+      0,
+      9.1,
+      4.8
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    7.1,
+    -7,
+    7.1
+   ],
+   "to": [
+    8.9,
+    1.4,
+    8.9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.1,
+      7.6,
+      8.9,
+      16.0
+     ],
+     "texture": "#stone"
+    },
+    "south": {
+     "uv": [
+      7.1,
+      7.6,
+      8.9,
+      16.0
+     ],
+     "texture": "#stone"
+    },
+    "east": {
+     "uv": [
+      7.1,
+      7.6,
+      8.9,
+      16.0
+     ],
+     "texture": "#stone"
+    },
+    "west": {
+     "uv": [
+      7.1,
+      7.6,
+      8.9,
+      16.0
+     ],
+     "texture": "#stone"
+    },
+    "up": {
+     "uv": [
+      7.1,
+      0,
+      8.9,
+      1.8
+     ],
+     "texture": "#stone"
+    },
+    "down": {
+     "uv": [
+      7.1,
+      0,
+      8.9,
+      1.8
+     ],
+     "texture": "#stone"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.85,
+    -6,
+    6.85
+   ],
+   "to": [
+    9.15,
+    -4.9,
+    9.15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.85,
+      4.9,
+      9.15,
+      6.0
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      6.85,
+      4.9,
+      9.15,
+      6.0
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      6.85,
+      4.9,
+      9.15,
+      6.0
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      6.85,
+      4.9,
+      9.15,
+      6.0
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      6.85,
+      0,
+      9.15,
+      2.3
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      6.85,
+      0,
+      9.15,
+      2.3
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.85,
+    -3.6,
+    6.85
+   ],
+   "to": [
+    9.15,
+    -2.5,
+    9.15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.85,
+      2.5,
+      9.15,
+      3.6
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      6.85,
+      2.5,
+      9.15,
+      3.6
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      6.85,
+      2.5,
+      9.15,
+      3.6
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      6.85,
+      2.5,
+      9.15,
+      3.6
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      6.85,
+      0,
+      9.15,
+      2.3
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      6.85,
+      0,
+      9.15,
+      2.3
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.85,
+    -1.2,
+    6.85
+   ],
+   "to": [
+    9.15,
+    -0.1,
+    9.15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.85,
+      0.1,
+      9.15,
+      1.2
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      6.85,
+      0.1,
+      9.15,
+      1.2
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      6.85,
+      0.1,
+      9.15,
+      1.2
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      6.85,
+      0.1,
+      9.15,
+      1.2
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      6.85,
+      0,
+      9.15,
+      2.3
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      6.85,
+      0,
+      9.15,
+      2.3
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.4,
+    -10,
+    6.4
+   ],
+   "to": [
+    9.6,
+    -6.8,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.4,
+      6.8,
+      9.6,
+      10.0
+     ],
+     "texture": "#cobble"
+    },
+    "south": {
+     "uv": [
+      6.4,
+      6.8,
+      9.6,
+      10.0
+     ],
+     "texture": "#cobble"
+    },
+    "east": {
+     "uv": [
+      6.4,
+      6.8,
+      9.6,
+      10.0
+     ],
+     "texture": "#cobble"
+    },
+    "west": {
+     "uv": [
+      6.4,
+      6.8,
+      9.6,
+      10.0
+     ],
+     "texture": "#cobble"
+    },
+    "up": {
+     "uv": [
+      6.4,
+      0,
+      9.6,
+      3.2
+     ],
+     "texture": "#cobble"
+    },
+    "down": {
+     "uv": [
+      6.4,
+      0,
+      9.6,
+      3.2
+     ],
+     "texture": "#cobble"
+    }
+   },
+   "shade": true
+  },
+  {
+   "from": [
+    6.2,
+    -9,
+    6.2
+   ],
+   "to": [
+    9.8,
+    -7.8,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.2,
+      7.8,
+      9.8,
+      9.0
+     ],
+     "texture": "#obsidian"
+    },
+    "south": {
+     "uv": [
+      6.2,
+      7.8,
+      9.8,
+      9.0
+     ],
+     "texture": "#obsidian"
+    },
+    "east": {
+     "uv": [
+      6.2,
+      7.8,
+      9.8,
+      9.0
+     ],
+     "texture": "#obsidian"
+    },
+    "west": {
+     "uv": [
+      6.2,
+      7.8,
+      9.8,
+      9.0
+     ],
+     "texture": "#obsidian"
+    },
+    "up": {
+     "uv": [
+      6.2,
+      0,
+      9.8,
+      3.6
+     ],
+     "texture": "#obsidian"
+    },
+    "down": {
+     "uv": [
+      6.2,
+      0,
+      9.8,
+      3.6
+     ],
+     "texture": "#obsidian"
+    }
+   },
+   "shade": true
+  }
+ ],
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    10
+   ],
+   "translation": [
+    0,
+    6.5,
+    0.5
+   ],
+   "scale": [
+    1.05,
+    1.05,
+    1.05
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -10
+   ],
+   "translation": [
+    0,
+    6.5,
+    0.5
+   ],
+   "scale": [
+    1.05,
+    1.05,
+    1.05
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    -20
+   ],
+   "translation": [
+    1.6,
+    2.2,
+    0.2
+   ],
+   "scale": [
+    0.44,
+    0.44,
+    0.44
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    20
+   ],
+   "translation": [
+    1.6,
+    2.2,
+    0.2
+   ],
+   "scale": [
+    0.44,
+    0.44,
+    0.44
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    -0.9,
+    -0.9,
+    0
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    0,
+    4,
+    0
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    -45
+   ],
+   "translation": [
+    0.9,
+    -0.9,
+    0
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  }
+ }
+}

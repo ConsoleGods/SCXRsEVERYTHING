@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.2.1.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.3.0.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -26,6 +26,19 @@ Drops:
 - **Maid Dress**: Haste II, Regeneration, pulls in nearby items (sneak to stop).
 - **Star Fighter Body Pillow**: right-click to heal and power up, hits send enemies flying.
 
+## Captain 47 and the Pipe Deckhands
+Hostile mobs in all three realm biomes. Captain 47 (94 health) arrives with 2-3 deckhands and vents steam: a ring of blue flames shows the reach, then everyone inside is blasted away and his crew speeds up. He can drop the Artifact of the 37th Pipe (15%, more with Looting).
+
+## Pipe stuff
+- **Artifact of the 37th Pipe**: saves you from death once, from any inventory slot. Full heal, steam blast, 3.7 seconds of safety. Also craftable: 7 copper blocks around a Totem of Undying, with a Scxrity Gem on top.
+- **Cobble Gen Sword**: 2 obsidian, 1 stone, 1 water bucket, 1 lava bucket (you get the empty buckets back). Makes cobblestone while held (up to 256), hits burn and slow, right-click fires cobblestone, sneak + right-click turns the generator on or off.
+
+```
+      obsidian
+water obsidian lava
+      stone
+```
+
 ## Biomes in the Scxr Realm
 Neon Plains, Storm Forest, Volt Desert.
 
@@ -33,7 +46,7 @@ Neon Plains, Storm Forest, Volt Desert.
 `/scxr ignite <pos>` lights a portal in a valid frame (op level 2).
 
 ## Building from source
-JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.2.1.jar`; `./gradlew runClient` launches a dev client.
+JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.3.0.jar`; `./gradlew runClient` launches a dev client.
 
 ## 1.1.0
 - The sun is replaced by an animated black hole (event horizon, photon ring, spinning accretion disk). Client-side, works in the Overworld and the Scxr Realm.
@@ -46,3 +59,6 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.2.1.j
 
 ## 1.2.1
 - Fixed Lord Scxr healing and going back to sleep during a fight (in creative mode, or after dying and coming back).
+
+## 1.3.0
+- New: Captain 47, Pipe Deckhands, Artifact of the 37th Pipe, Cobble Gen Sword.

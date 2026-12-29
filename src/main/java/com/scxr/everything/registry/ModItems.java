@@ -49,5 +49,13 @@ public class ModItems {
     public static final RegistryObject<Item> BUNNY_HEELS = ITEMS.register("reverse_bunny_boots", () -> new CostumeItem(ModArmorMaterials.BUNNY, ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> MAID_DRESS = ITEMS.register("maid_dress", () -> new CostumeItem(ModArmorMaterials.MAID, ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
     public static final RegistryObject<Item> STAR_FIGHTER_PILLOW = ITEMS.register("star_fighter_pillow", () -> new BodyPillowItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+
+    // ---- pipe stuff ----
+    public static final RegistryObject<Item> PIPE_ARTIFACT = ITEMS.register("artifact_of_the_37th_pipe", () -> new PipeArtifactItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final RegistryObject<Item> COBBLE_GEN_SWORD = ITEMS.register("cobble_gen_sword", () -> new CobbleGenSwordItem(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+
+    // ---- spawn eggs ----
+    public static final RegistryObject<Item> CAPTAIN_47_SPAWN_EGG = ITEMS.register("captain_47_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CAPTAIN_47, 0x14213A, 0xC9963B, new Item.Properties()));
+    public static final RegistryObject<Item> PIPE_DECKHAND_SPAWN_EGG = ITEMS.register("pipe_deckhand_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.PIPE_DECKHAND, 0xC9963B, 0x5FF6E8, new Item.Properties()));
     public static final RegistryObject<Item> LORD_SCXR_SPAWN_EGG = ITEMS.register("lord_scxr_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.LORD_SCXR, 0x0B0710, 0xD11A3A, new Item.Properties()));
 }

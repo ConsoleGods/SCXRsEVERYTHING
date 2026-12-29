@@ -77,5 +77,21 @@
   "death.attack.scxrs_everything.execution": "%1$s was executed by the 37th sin",
   "death.attack.scxrs_everything.execution.player": "%1$s was executed by %2$s",
   "death.attack.scxrs_everything.sin": "%1$s was judged for 37 sins",
-  "death.attack.scxrs_everything.sin.player": "%1$s was judged for 37 sins by %2$s"
+  "death.attack.scxrs_everything.sin.player": "%1$s was judged for 37 sins by %2$s",
+  "item.scxrs_everything.artifact_of_the_37th_pipe": "Artifact of the 37th Pipe",
+  "item.scxrs_everything.cobble_gen_sword": "Cobble Gen Sword",
+  "item.scxrs_everything.captain_47_spawn_egg": "Captain 47 Spawn Egg",
+  "item.scxrs_everything.pipe_deckhand_spawn_egg": "Pipe Deckhand Spawn Egg",
+  "entity.scxrs_everything.captain_47": "Captain 47",
+  "entity.scxrs_everything.pipe_deckhand": "Pipe Deckhand",
+  "entity.scxrs_everything.cobble_shot": "Cobblestone",
+  "tooltip.scxrs_everything.pipe_artifact.1": "Saves you from death once",
+  "tooltip.scxrs_everything.pipe_artifact.2": "Works from anywhere in your inventory",
+  "tooltip.scxrs_everything.pipe_artifact.3": "Full heal, steam blast, 3.7 seconds of safety",
+  "tooltip.scxrs_everything.cobble_gen_sword.1": "Makes cobblestone while you hold it",
+  "tooltip.scxrs_everything.cobble_gen_sword.2": "Hits burn and slow",
+  "tooltip.scxrs_everything.cobble_gen_sword.3": "Right-click: fire a spread of cobblestone",
+  "tooltip.scxrs_everything.cobble_gen_sword.4": "Sneak + right-click: generator on/off",
+  "message.scxrs_everything.cobble_gen.on": "Cobble generator: ON",
+  "message.scxrs_everything.cobble_gen.off": "Cobble generator: OFF"
 }

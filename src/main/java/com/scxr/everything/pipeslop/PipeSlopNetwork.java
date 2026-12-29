@@ -8,7 +8,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class PipeSlopNetwork {
-    private static final String PROTOCOL_VERSION = "1";
+    private static final String PROTOCOL_VERSION = "2";
     private static SimpleChannel channel;
 
     private PipeSlopNetwork() {
@@ -27,6 +27,15 @@ public final class PipeSlopNetwork {
                 .decoder(PipeSlopPacket::decode)
                 .consumerMainThread(PipeSlopPacket::handle)
                 .add();
+        channel.messageBuilder(ItemActivationPacket.class, 1)
+                .encoder(ItemActivationPacket::encode)
+                .decoder(ItemActivationPacket::decode)
+                .consumerMainThread(ItemActivationPacket::handle)
+                .add();
+    }
+
+    public static void showActivation(ServerPlayer player, net.minecraft.world.item.ItemStack stack) {
+        if (channel != null) channel.send(PacketDistributor.PLAYER.with(() -> player), new ItemActivationPacket(stack));
     }
 
     public static void sendTo(ServerPlayer player, ResourceLocation itemId) {

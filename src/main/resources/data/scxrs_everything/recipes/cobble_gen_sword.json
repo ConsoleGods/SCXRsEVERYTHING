@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  " O ",
+  "WOL",
+  " S "
+ ],
+ "key": {
+  "O": {
+   "item": "minecraft:obsidian"
+  },
+  "W": {
+   "item": "minecraft:water_bucket"
+  },
+  "L": {
+   "item": "minecraft:lava_bucket"
+  },
+  "S": {
+   "item": "minecraft:stone"
+  }
+ },
+ "result": {
+  "item": "scxrs_everything:cobble_gen_sword",
+  "count": 1
+ }
+}
