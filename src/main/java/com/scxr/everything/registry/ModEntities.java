@@ -4,6 +4,8 @@ import com.scxr.everything.ScxrsEverything;
 import com.scxr.everything.entity.SinSigilEntity;
 import com.scxr.everything.entity.LordScxrEntity;
 import com.scxr.everything.entity.VoidBatEntity;
+import com.scxr.everything.entity.ShadowWolfEntity;
+import com.scxr.everything.entity.SinCutsEntity;
 import com.scxr.everything.entity.PipeCrewEntity;
 import com.scxr.everything.entity.CobbleShotEntity;
 import net.minecraft.world.entity.EntityType;
@@ -36,6 +38,13 @@ public class ModEntities {
             EntityType.Builder.<SinSigilEntity>of(SinSigilEntity::new, MobCategory.MISC).sized(1.0F, 0.2F).fireImmune()
                     .clientTrackingRange(8).updateInterval(20).build("sin_sigil"));
 
+    public static final RegistryObject<EntityType<ShadowWolfEntity>> SHADOW_WOLF = ENTITIES.register("shadow_wolf", () ->
+            EntityType.Builder.of(ShadowWolfEntity::new, MobCategory.MONSTER).sized(0.9F, 1.15F).fireImmune().clientTrackingRange(10).updateInterval(2).build("shadow_wolf"));
+
+    public static final RegistryObject<EntityType<SinCutsEntity>> SIN_CUTS = ENTITIES.register("sin_cuts", () ->
+            EntityType.Builder.<SinCutsEntity>of(SinCutsEntity::new, MobCategory.MISC).sized(1.0F, 0.2F).fireImmune()
+                    .clientTrackingRange(8).updateInterval(20).build("sin_cuts"));
+
     public static final RegistryObject<EntityType<PipeCrewEntity>> CAPTAIN_47 = ENTITIES.register("captain_47", () ->
             EntityType.Builder.of(PipeCrewEntity::new, MobCategory.MONSTER).sized(0.75F, 2.35F).clientTrackingRange(10).build("captain_47"));
 
@@ -56,6 +65,7 @@ public class ModEntities {
     @SubscribeEvent
     public static void attributes(EntityAttributeCreationEvent event) {
         event.put(LORD_SCXR.get(), LordScxrEntity.createAttributes().build());
+        event.put(SHADOW_WOLF.get(), ShadowWolfEntity.createAttributes().build());
         event.put(CAPTAIN_47.get(), PipeCrewEntity.captain().build());
         event.put(PIPE_DECKHAND.get(), PipeCrewEntity.deckhand().build());
     }

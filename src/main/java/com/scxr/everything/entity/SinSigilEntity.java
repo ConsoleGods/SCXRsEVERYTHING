@@ -29,6 +29,7 @@ import java.util.UUID;
 public class SinSigilEntity extends Entity {
     private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(SinSigilEntity.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> FUSE = SynchedEntityData.defineId(SinSigilEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> LIGHTNING = SynchedEntityData.defineId(SinSigilEntity.class, EntityDataSerializers.BOOLEAN);
     /** How long the pillar stays visible after the eruption. */
     public static final int BURST_TICKS = 12;
 
@@ -37,6 +38,7 @@ public class SinSigilEntity extends Entity {
     @Nullable
     private Entity follow;
     private int followTicks;
+    private float damage;
 
     public SinSigilEntity(EntityType<? extends SinSigilEntity> type, Level level) {
         super(type, level);
@@ -52,6 +54,15 @@ public class SinSigilEntity extends Entity {
         this.entityData.set(FUSE, fuse);
     }
 
+    /** Calls down red lightning instead of executing: it hurts a lot, but it is survivable. 0 damage = just for show. */
+    public SinSigilEntity lightning(float damage) {
+        this.entityData.set(LIGHTNING, true);
+        this.damage = damage;
+        return this;
+    }
+
+    public boolean isLightning() { return this.entityData.get(LIGHTNING); }
+
     /** Track the target for the first few ticks, then lock in place. */
     public SinSigilEntity following(Entity target, int ticks) {
         this.follow = target;
@@ -63,6 +74,7 @@ public class SinSigilEntity extends Entity {
     protected void defineSynchedData() {
         this.entityData.define(RADIUS, 3.5F);
         this.entityData.define(FUSE, 40);
+        this.entityData.define(LIGHTNING, false);
     }
 
     public float getRadius() { return this.entityData.get(RADIUS); }
@@ -81,7 +93,7 @@ public class SinSigilEntity extends Entity {
             Vec3 ground = groundBelow(this, this.follow.position());
             this.teleportTo(ground.x, ground.y, ground.z);
         }
-        if (this.tickCount < fuse && this.tickCount % 8 == 0) {
+        if (!this.isLightning() && this.tickCount < fuse && this.tickCount % 8 == 0) {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.HOSTILE, 1.6F, 0.6F + 1.2F * this.tickCount / fuse);
         }
         if (this.tickCount == fuse) this.erupt(level);
@@ -90,8 +102,20 @@ public class SinSigilEntity extends Entity {
     private void erupt(ServerLevel level) {
         float r = this.getRadius();
         Entity boss = this.owner == null ? null : level.getEntity(this.owner);
+        if (this.isLightning()) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(this.getX() - r, this.getY() - 1.5, this.getZ() - r, this.getX() + r, this.getY() + 6, this.getZ() + r),
+                    e -> this.damage > 0 && e.isAlive() && !(e instanceof LordScxrEntity) && !(e instanceof ShadowWolfEntity))) {
+                double dx = e.getX() - this.getX(), dz = e.getZ() - this.getZ();
+                if (dx * dx + dz * dz <= r * r) e.hurt(this.damageSources().indirectMagic(this, boss), this.damage);
+            }
+            level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 0.3, this.getZ(), 14, r * 0.4, 0.2, r * 0.4, 0.06);
+            level.sendParticles(ParticleTypes.LAVA, this.getX(), this.getY() + 0.3, this.getZ(), 5, r * 0.3, 0.1, r * 0.3, 0);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.HOSTILE, 5.0F, 0.75F + this.random.nextFloat() * 0.3F);
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 2.0F, 0.6F + this.random.nextFloat() * 0.3F);
+            return;
+        }
         AABB box = new AABB(this.getX() - r, this.getY() - 1.5, this.getZ() - r, this.getX() + r, this.getY() + 9, this.getZ() + r);
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && !(e instanceof LordScxrEntity))) {
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && !(e instanceof LordScxrEntity) && !(e instanceof ShadowWolfEntity))) {
             double dx = e.getX() - this.getX(), dz = e.getZ() - this.getZ();
             if (dx * dx + dz * dz <= r * r) {
                 e.hurt(ModDamageTypes.source(level, ModDamageTypes.EXECUTION, this, boss), ModDamageTypes.EXECUTION_DAMAGE);
@@ -115,7 +139,7 @@ public class SinSigilEntity extends Entity {
     @Override
     public AABB getBoundingBoxForCulling() {
         float r = this.getRadius();
-        return this.getBoundingBox().inflate(r, 12, r);
+        return this.getBoundingBox().inflate(r + (this.isLightning() ? 6 : 0), this.isLightning() ? 48 : 12, r + (this.isLightning() ? 6 : 0));
     }
 
     @Override

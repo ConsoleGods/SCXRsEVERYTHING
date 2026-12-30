@@ -1,6 +1,7 @@
 package com.scxr.everything.item;
 
 import com.scxr.everything.registry.ModDamageTypes;
+import com.scxr.everything.entity.LordScxrEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -64,7 +65,7 @@ public class SinsSwordItem extends SwordItem {
         target.setLastHurtByPlayer(player);
         target.hurt(source, Float.MAX_VALUE);
         // Anything that capped or cancelled the hit still dies. The dragon has its own death sequence, players keep theirs.
-        if (target.isAlive() && !(target instanceof EnderDragon) && !(target instanceof Player)) {
+        if (target.isAlive() && !(target instanceof EnderDragon) && !(target instanceof Player) && !(target instanceof LordScxrEntity)) {
             target.setHealth(0.0F);
             target.die(source);
         }

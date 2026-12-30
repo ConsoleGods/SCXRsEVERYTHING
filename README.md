@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.4.0.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.5.0.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -17,12 +17,22 @@ Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.4.0.jar` into
 - **Static Staff**: right-click piercing lightning beam, sneak + right-click calls a real lightning strike.
 
 ## Boss: Lord Scxr, the 37th sin
-Sleeps on the altar of the **Sin Cathedral**, a structure that spawns randomly in the Scxr Realm (`/locate structure scxrs_everything:sin_cathedral`). 1000 health. Rune circles, the Execution Dash and the Event Horizon kill in one hit, but all of them show a warning first. A Totem of Undying works. He keeps his damage if you die and come back. The fight only resets after nobody has been near him for 5 minutes.
+Sleeps under the dome of the **Scxr Cathedral**, a giant deepslate cathedral (89 x 113 blocks, towers about 95 high) that spawns randomly in the Scxr Realm. Find one with `/locate structure scxrs_everything:scxr_cathedral`. It has pews, choir stalls, side chapels, stained glass, a glass dome, climbable bell towers, an organ with 37 pipes and loot chests.
+
+1000 health. Rune circles, the Execution Dash and the Event Horizon kill in one hit, but all of them show where they land first. The fight goes:
+1. **Calm**.
+2. **Enraged**, below 50% health.
+3. **Healing**, at 25%: he flies back to the altar and smokes the Blood Bubbler with two wolves on guard. Leave him alone and he heals to full. Deal about 110 damage and the bubbler breaks, which stuns him.
+4. **GG FREAKING SCXR**: he powers up. Red aura, afterimages, flash-step combos, and shadow wolves that hunt you.
+5. **Scxrity angrity**, at 35% of that stage: white hair, black hole behind him, twelve orbiting blades, lightning storms, more wolves, double damage and the 37 cuts across the whole floor. He can only die here.
+
+The 37 Sins Sword ends his current stage per hit until the last one. "Distortion Effects" and "Hide Lightning Flashes" in Minecraft's accessibility settings turn down the screen shake and flashes.
 
 Drops:
 - **Uselessness Essence** (uses `kubejs:uselessness_essence` when that item exists, otherwise the mod's own).
 - **37 Sins Sword**: infinite damage, flight while carried, right-click cuts down up to 37 hostile mobs.
 - **Reverse Bunny Outfit** (4 pieces): full set gives Speed III, Jump Boost III and no fall damage.
+- **Blood Bubbler**: no fuel needed. Full heal, Strength III and Speed II, 60 second cooldown.
 - **Maid Dress**: Haste II, Regeneration, pulls in nearby items (sneak to stop).
 - **Star Fighter Body Pillow**: right-click to heal and power up, hits send enemies flying.
 
@@ -45,8 +55,10 @@ Neon Plains, Storm Forest, Volt Desert.
 ## Admin
 `/scxr ignite <pos>` lights a portal in a valid frame (op level 2).
 
+`/scxrity x2026 x12 x30 GodMode 1` makes you immortal, also in survival. `0` turns it off. It stays on after you log out. Works in your own single-player world even with cheats off; on a server it needs op.
+
 ## Building from source
-JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.4.0.jar`; `./gradlew runClient` launches a dev client.
+JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.5.0.jar`; `./gradlew runClient` launches a dev client.
 
 ## 1.1.0
 - The sun is replaced by an animated black hole (event horizon, photon ring, spinning accretion disk). Client-side, works in the Overworld and the Scxr Realm.
@@ -70,3 +82,8 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.4.0.j
 - New: **Void Bubbler**, a glass water pipe (4 glass, 1 water bucket, 1 iron ingot). Hold right-click to puff. More than 3 puffs a minute makes you cough. Fuel in your other hand is used first.
   - Shockite Crystal: high jumps, slow falling, night vision and healing, and the smoke slows and weakens hostile mobs in front of you.
   - Uselessness Essence (also the KubeJS one): for 20 seconds nothing normal hurts you, you hurt nothing, and nearby mobs forget you.
+
+## 1.5.0
+- Lord Scxr has new stages: healing with the Blood Bubbler, GG FREAKING SCXR and Scxrity angrity, with shadow wolves, lightning, new sounds and his own battle music.
+- New giant Scxr Cathedral. Old arenas you already found stay as they are; new ones appear in unexplored chunks.
+- New item: Blood Bubbler. New command: GodMode.

@@ -11,5 +11,31 @@
       "scxrs_everything:pain_scream",
       "scxrs_everything:pain_scream_b"
     ]
+  },
+  "scxr_theme": {
+    "sounds": [
+      {
+        "name": "scxrs_everything:scxr_theme",
+        "stream": true
+      }
+    ]
+  },
+  "sin_boom": {
+    "subtitle": "subtitles.scxrs_everything.sin_boom",
+    "sounds": [
+      "scxrs_everything:sin_boom"
+    ]
+  },
+  "sin_charge": {
+    "subtitle": "subtitles.scxrs_everything.sin_charge",
+    "sounds": [
+      "scxrs_everything:sin_charge"
+    ]
+  },
+  "sin_cut": {
+    "subtitle": "subtitles.scxrs_everything.sin_cut",
+    "sounds": [
+      "scxrs_everything:sin_cut"
+    ]
   }
 }

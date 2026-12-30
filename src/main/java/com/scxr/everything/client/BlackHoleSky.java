@@ -59,7 +59,8 @@ public class BlackHoleSky {
         if (clear <= 0.01F) return;
 
         boolean realm = level.dimension() == ModDimensions.SCXR_REALM;
-        float half = BASE_HALF_SIZE * (realm ? 1.35F : 1.0F);
+        float storm = BossFx.storm(partial);      // it swells and turns red during the boss's last stages
+        float half = BASE_HALF_SIZE * (realm ? 1.35F : 1.0F) * (1.0F + 1.1F * storm);
         float time = level.getGameTime() + partial;
         float pulse = 0.88F + 0.12F * (float) Math.sin(time * 0.045F);
 
@@ -78,12 +79,12 @@ public class BlackHoleSky {
         // additive layers: halo + accretion disk
         RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE,
                 GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
-        quad(base, HALO, half, clear * pulse);
-        quad(spinning, DISK, half, clear);
+        quad(base, HALO, half, clear * pulse, storm);
+        quad(spinning, DISK, half, clear, storm);
 
         // opaque event horizon with its photon ring
         RenderSystem.defaultBlendFunc();
-        quad(base, CORE, half, clear);
+        quad(base, CORE, half, clear, 0);
 
         RenderSystem.depthMask(true);
         RenderSystem.enableCull();
@@ -93,9 +94,9 @@ public class BlackHoleSky {
         pose.popPose();
     }
 
-    private static void quad(Matrix4f matrix, ResourceLocation texture, float half, float alpha) {
+    private static void quad(Matrix4f matrix, ResourceLocation texture, float half, float alpha, float red) {
         RenderSystem.setShaderTexture(0, texture);
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, alpha);
+        RenderSystem.setShaderColor(1.0F, 1.0F - 0.75F * red, 1.0F - 0.65F * red, alpha);
         BufferBuilder buffer = Tesselator.getInstance().getBuilder();
         buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
         buffer.vertex(matrix, -half, 100.0F, -half).uv(0.0F, 0.0F).endVertex();

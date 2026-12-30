@@ -25,7 +25,7 @@ public final class BubblerClient {
 
     /** Switches to the lit model (glowing bowl, bubbling water) while in use. */
     static void registerProperty() {
-        ItemProperties.register(ModItems.VOID_BUBBLER.get(), new ResourceLocation(ScxrsEverything.MODID, "lit"),
-                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+        for (net.minecraft.world.item.Item item : new net.minecraft.world.item.Item[]{ModItems.VOID_BUBBLER.get(), ModItems.BLOOD_BUBBLER.get()}) ItemProperties.register(item, new ResourceLocation(ScxrsEverything.MODID, "lit"),
+                (stack, level, entity, seed) -> (entity instanceof com.scxr.everything.entity.LordScxrEntity ? com.scxr.everything.client.render.LordScxrRenderer.bubblerLit : entity != null && entity.isUsingItem() && entity.getUseItem() == stack) ? 1.0F : 0.0F);
     }
 }

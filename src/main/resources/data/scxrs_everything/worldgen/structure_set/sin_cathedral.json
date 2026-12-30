@@ -1,14 +1,14 @@
 {
   "structures": [
     {
-      "structure": "scxrs_everything:sin_cathedral",
+      "structure": "scxrs_everything:scxr_cathedral",
       "weight": 1
     }
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 20,
-    "separation": 8,
+    "spacing": 22,
+    "separation": 11,
     "salt": 373737037
   }
 }

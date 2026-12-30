@@ -35,7 +35,9 @@ import java.util.function.Consumer;
  */
 public class VoidBubblerItem extends Item {
     public static final String EXHALE = "scxr_bubbler_exhale";
-    public static final String USELESS = "scxr_bubbler_useless";
+    /** Which smoke comes out: void, useless or blood. */
+    public static final String SMOKE_KIND = "scxr_bubbler_kind";
+    public static final int KIND_VOID = 0, KIND_USELESS = 1, KIND_BLOOD = 2;
     /** World time until which mobs ignore the player. */
     public static final String IGNORED_UNTIL = "scxr_bubbler_ignored_until";
     public static final int EXHALE_TICKS = 34;
@@ -107,7 +109,7 @@ public class VoidBubblerItem extends Item {
         data.putLong(LAST, now);
         data.putInt(PUFFS, puffs);
         data.putInt(EXHALE, EXHALE_TICKS);
-        data.putBoolean(USELESS, useless);
+        data.putInt(SMOKE_KIND, useless ? KIND_USELESS : KIND_VOID);
         if (puffs > 3) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));

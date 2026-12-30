@@ -21,6 +21,8 @@ public class ScxrsEverything {
         ModCreativeTabs.TABS.register(bus);
         ModSounds.SOUNDS.register(bus);
         ModEntities.ENTITIES.register(bus);
+        com.scxr.everything.registry.ModStructures.TYPES.register(bus);
+        com.scxr.everything.registry.ModStructures.PIECES.register(bus);
         PipeSlopNetwork.register();
     }
 }

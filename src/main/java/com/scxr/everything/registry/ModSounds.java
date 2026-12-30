@@ -13,6 +13,12 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> PIPE_SLOP = register("pipe_slop");
     public static final RegistryObject<SoundEvent> PAIN_SCREAM = register("pain_scream");
 
+    /** Looping battle theme for the last two stages of Lord Scxr. */
+    public static final RegistryObject<SoundEvent> SCXR_THEME = register("scxr_theme");
+    public static final RegistryObject<SoundEvent> SIN_BOOM = register("sin_boom");
+    public static final RegistryObject<SoundEvent> SIN_CHARGE = register("sin_charge");
+    public static final RegistryObject<SoundEvent> SIN_CUT = register("sin_cut");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ScxrsEverything.MODID, name)));
     }

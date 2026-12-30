@@ -131,7 +131,7 @@ wj("worldgen/template_pool/sin_cathedral.json", {"fallback": "minecraft:empty", 
 wj("worldgen/structure/sin_cathedral.json", {"type": "minecraft:jigsaw", "biomes": [M+":"+b for b in ("neon_plains", "storm_forest", "volt_desert")], "step": "surface_structures",
     "spawn_overrides": {"monster": {"bounding_box": "full", "spawns": []}}, "terrain_adaptation": "none", "start_pool": M+":sin_cathedral", "size": 1, "start_height": {"absolute": -(F-1)},
     "project_start_to_heightmap": "WORLD_SURFACE_WG", "max_distance_from_center": 80, "use_expansion_hack": False})
-wj("worldgen/structure_set/sin_cathedral.json", {"structures": [{"structure": M+":sin_cathedral", "weight": 1}], "placement": {"type": "minecraft:random_spread", "spacing": 20, "separation": 8, "salt": 373737037}})
+# (this older, smaller arena is kept only so worlds that already have one keep loading; new ones come from gen_giant_cathedral.py)
 it = lambda n, w, a=1, b=1: {"type": "minecraft:item", "name": n, "weight": w, "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": a, "max": b}}]}
 wj("loot_tables/chests/sin_cathedral.json", {"type": "minecraft:chest", "pools": [
     {"rolls": 1, "entries": [it("minecraft:totem_of_undying", 1)]},

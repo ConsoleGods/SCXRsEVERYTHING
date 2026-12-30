@@ -126,6 +126,9 @@ public class LordScxrModel extends HierarchicalModel<LordScxrEntity> implements 
     @Override public ModelPart root() { return this.root; }
 
     public ModelPart body() { return this.body; }
+    public float leftArmPitch() { return this.leftArm.xRot + this.body.xRot; }
+    public float leftArmYaw() { return this.leftArm.yRot; }
+    public float lift() { return (12 - this.all.y) / 16.0F; }
 
     public void translateToHead(PoseStack pose) {
         this.root.translateAndRotate(pose);
@@ -262,6 +265,124 @@ public class LordScxrModel extends HierarchicalModel<LordScxrEntity> implements 
                 this.rightLeg.xRot = mix(this.rightLeg.xRot, 0.35F, rise * end);
                 this.leftLeg.xRot = mix(this.leftLeg.xRot, 0.15F, rise * end);
                 spread = mix(spread, mix(0.7F, 1.35F, burst), rise * end);
+            }
+            case SMOKE -> {
+                float sit = ramp(t, 2, 14), hold = ramp(t, 16, 30);
+                boolean pull = LordScxrEntity.isPulling((int) t);
+                // floats cross-legged above the altar
+                this.all.y -= (5.0F + Mth.sin(age * 0.09F) * 1.2F) * sit;
+                this.rightLeg.xRot = mix(this.rightLeg.xRot, -1.45F, sit);
+                this.leftLeg.xRot = mix(this.leftLeg.xRot, -1.45F, sit);
+                this.rightLeg.yRot = -0.62F * sit;
+                this.leftLeg.yRot = 0.62F * sit;
+                this.rightLeg.zRot = 0.2F * sit;
+                this.leftLeg.zRot = -0.2F * sit;
+                this.frontRight.xRot = this.frontLeft.xRot = -1.35F * sit;
+                this.body.xRot = mix(this.body.xRot, pull ? 0.16F : -0.10F, sit);
+                this.leftArm.xRot = mix(this.leftArm.xRot, -1.22F, hold);
+                this.leftArm.yRot = 0.66F * hold;
+                this.leftArm.zRot = mix(this.leftArm.zRot, 0, hold);
+                this.rightArm.xRot = mix(this.rightArm.xRot, -0.75F, sit);
+                this.rightArm.zRot = mix(this.rightArm.zRot, 0.25F, sit);
+                this.head.yRot *= 0.3F;
+                this.head.zRot = 0;
+                this.head.xRot = hold < 1 ? 0 : pull ? 0.42F : -0.62F;      // down to the pipe, then back to breathe out
+                spread = mix(spread, pull ? 0.45F : 1.05F, sit);
+            }
+            case STAGGER -> {
+                float k = ramp(t, 0, 6);
+                this.kneel(k);
+                this.head.xRot = mix(this.head.xRot, 0.75F, k) + Mth.sin(age * 1.7F) * 0.04F;
+                this.rightArm.xRot = mix(this.rightArm.xRot, -0.8F, k);
+                this.leftArm.xRot = mix(this.leftArm.xRot, -0.35F, k);
+                spread = mix(spread, 0.1F, k);
+            }
+            case ASCEND -> {
+                float curl = ramp(t, 0, 16) * (1 - ramp(t, 42, 45)), open = ramp(t, 42, 46), end = 1 - ramp(t, 70, 84), shake = Mth.sin(age * 2.3F) * 0.05F * curl;
+                this.body.xRot = mix(this.body.xRot, 0.75F, curl) - 0.25F * open * end;
+                this.head.xRot = mix(this.head.xRot, 0.6F, curl) - 0.75F * open * end;
+                this.leftArm.xRot = mix(this.leftArm.xRot, -1.5F, curl) + shake;
+                this.leftArm.yRot = 0.7F * curl;
+                this.rightArm.xRot = mix(this.rightArm.xRot, -1.0F, curl) - shake;
+                this.rightArm.zRot += 1.25F * open * end;
+                this.leftArm.zRot -= 1.25F * open * end;
+                spread = mix(mix(spread, -0.6F, curl), 1.35F, open * end);
+            }
+            case UNLEASH -> {
+                float up = ramp(t, 18, 100) * (1 - ramp(t, 142, 164)), drop = ramp(t, 0, 20), burst = ramp(t, 102, 105), end = 1 - ramp(t, 146, 168);
+                float shake = Mth.sin(age * 2.7F) * 0.05F * ramp(t, 40, 100) * (1 - burst);
+                this.all.y -= 15.0F * up + Mth.sin(age * 0.1F) * up;
+                // hangs in the air, head down... then throws it back
+                this.head.xRot = mix(this.head.xRot, mix(0.85F, -0.85F, burst), drop * end);
+                this.head.zRot *= 1 - drop * end;
+                this.body.xRot = mix(this.body.xRot, mix(0.22F, -0.35F, burst), drop * end);
+                this.rightArm.xRot = mix(this.rightArm.xRot, mix(0.15F, -0.3F, burst), drop * end) + shake;
+                this.leftArm.xRot = mix(this.leftArm.xRot, mix(0.15F, -0.3F, burst), drop * end) - shake;
+                this.rightArm.zRot = mix(this.rightArm.zRot, mix(0.35F + 0.5F * up, 1.75F, burst), drop * end);
+                this.leftArm.zRot = mix(this.leftArm.zRot, mix(-0.35F - 0.5F * up, -1.75F, burst), drop * end);
+                this.rightLeg.xRot = mix(this.rightLeg.xRot, 0.35F, up);
+                this.leftLeg.xRot = mix(this.leftLeg.xRot, 0.12F, up);
+                this.tailUpper.xRot += 0.4F * up;
+                spread = mix(spread, mix(-0.2F - 0.5F * (1 - burst), 1.4F, burst), drop * end);
+            }
+            case WOLVES -> {
+                float howl = ramp(t, 0, 7) * (1 - ramp(t, 16, 20)), point = ramp(t, 17, 22) * (1 - ramp(t, 34, 44));
+                this.head.xRot -= 0.9F * howl;
+                this.rightArm.xRot = mix(this.rightArm.xRot, -1.6F, point);
+                this.rightArm.zRot = mix(this.rightArm.zRot, 0.05F, point);
+                this.leftArm.zRot -= 0.8F * howl;
+                this.body.xRot += 0.25F * point - 0.2F * howl;
+                spread += 0.5F * Math.max(howl, point);
+            }
+            case FLASH -> {
+                int step = e.getStage() == LordScxrEntity.BLACK_STORM ? 10 : 12, hits = e.getStage() == LordScxrEntity.BLACK_STORM ? 5 : 4;
+                float u = t - 4, end = 4 + hits * step;
+                if (u >= 0 && t < end) {
+                    int k = (int) (u / step);
+                    float v = u % step, back = ramp(v, 0, step - 5), hit = ramp(v, step - 5, step - 2), side = k % 2 == 0 ? 1 : -1;
+                    this.rightArm.xRot = k % 3 == 2 ? -2.9F * back + 2.7F * hit : -1.5F;
+                    this.rightArm.yRot = k % 3 == 2 ? 0 : side * (1.1F * back - 2.3F * hit);
+                    this.rightArm.zRot = 0;
+                    this.body.yRot = side * (0.6F * back - 1.3F * hit);
+                    this.body.xRot = 0.35F;
+                    this.leftArm.xRot = 0.8F;
+                    this.rightLeg.xRot = 0.75F;
+                    this.leftLeg.xRot = -0.65F;
+                    this.tailUpper.xRot += 0.8F;
+                    spread = 0.75F;
+                } else if (u >= 0) {
+                    float v = t - end, back = ramp(v, 0, 5), hit = ramp(v, 6, 9), rest = 1 - ramp(v, 14, 24);
+                    this.rightArm.xRot = (-3.0F * back + 2.6F * hit) * rest;
+                    this.leftArm.xRot = (-2.8F * back + 2.4F * hit) * rest;
+                    this.leftArm.yRot = 0.4F * rest;
+                    this.body.xRot += (-0.3F * back + 0.95F * hit) * rest;
+                    this.all.y -= 7 * back * (1 - hit);
+                    spread = mix(spread, mix(1.3F, 0.2F, hit), rest);
+                }
+            }
+            case STORM -> {
+                float up = ramp(t, 0, 12) * (1 - ramp(t, 96, 112));
+                this.leftArm.xRot = mix(this.leftArm.xRot, -2.95F, up);
+                this.leftArm.zRot = mix(this.leftArm.zRot, 0.15F + 0.06F * Mth.sin(age * 1.5F), up);
+                this.head.xRot = mix(this.head.xRot, -0.65F, up);
+                this.rightArm.zRot += 0.5F * up;
+                this.all.y -= (3.5F + Mth.sin(age * 0.15F)) * up;
+                spread = mix(spread, 1.2F + 0.1F * Mth.sin(age * 0.5F), up);
+            }
+            case CUTS -> {
+                // draws once, faster than you can see, then slowly puts the sword away. That is when it all falls apart.
+                float low = ramp(t, 0, 7), draw = ramp(t, 10, 12), sheath = ramp(t, 26, 50), done = ramp(t, 52, 54), end = 1 - ramp(t, 74, 92);
+                this.body.xRot = mix(this.body.xRot, mix(0.55F, 0.12F, sheath), low * end);
+                this.body.yRot = mix(mix(0.7F * low, -0.8F, draw), 0.35F, sheath) * end;
+                this.rightArm.xRot = mix(this.rightArm.xRot, mix(mix(-0.75F, -1.5F, draw), -0.6F, sheath), low * end);
+                this.rightArm.yRot = mix(mix(-1.15F * low, 1.15F, draw), -0.95F, sheath) * end;
+                this.leftArm.xRot = mix(this.leftArm.xRot, -0.55F, low * end);
+                this.leftArm.yRot = 0.35F * low * end;
+                this.rightLeg.xRot = mix(this.rightLeg.xRot, -0.7F, low * (1 - sheath));
+                this.leftLeg.xRot = mix(this.leftLeg.xRot, 0.8F, low * (1 - sheath));
+                this.all.y += 1.6F * low * (1 - sheath);
+                this.head.xRot = mix(this.head.xRot, mix(0.35F, -0.1F, done), low * end);
+                spread = mix(spread, mix(0.05F, 0.9F, done), low * end);
             }
             default -> {}
         }
