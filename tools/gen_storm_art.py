@@ -97,6 +97,8 @@ def bubbler():
         q = "_lit" if lit else ""
         m = {"gui_light": "front", "render_type": "minecraft:translucent", "textures": {"glass": B+"blood_glass", "neck": B+"blood_neck", "blood": B+"blood"+q, "ember": B+"ember_lit", "bone": s("bone"), "edge": s("edge"), "eye": s("eye"), "wing": s("wing"), "particle": B+"blood_glass"}, "elements": E(lit), "display": disp}
         if not lit: m["overrides"] = [{"predicate": {M+":lit": 1}, "model": M+":item/blood_bubbler_lit"}]
+        # lit = being smoked: in third person the mouthpiece sits on the player's mouth
+        else: m["display"] = {**disp, **{f"thirdperson_{h}hand": {"rotation": [46.61, -23.35, 19.39], "translation": [.14, -3.27, -2.13], "scale": [.62]*3} for h in ("right", "left")}}
         wj(f"{ROOT}/models/item/blood_bubbler{q}.json", m)
     wj(ROOT+"/models/item/shadow_wolf_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
 def text():
