@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.3.1.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.4.0.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -46,7 +46,7 @@ Neon Plains, Storm Forest, Volt Desert.
 `/scxr ignite <pos>` lights a portal in a valid frame (op level 2).
 
 ## Building from source
-JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.3.1.jar`; `./gradlew runClient` launches a dev client.
+JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.4.0.jar`; `./gradlew runClient` launches a dev client.
 
 ## 1.1.0
 - The sun is replaced by an animated black hole (event horizon, photon ring, spinning accretion disk). Client-side, works in the Overworld and the Scxr Realm.
@@ -65,3 +65,8 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.3.1.j
 
 ## 1.3.1
 - Ores in the Scxr Realm now match the rock around them: coal, iron, copper, gold, redstone, lapis and diamond have Scxr Stone versions, and Shockite Ore and Scxrity Oreity have deepslate versions. Realm chunks from older versions switch over when they load.
+
+## 1.4.0
+- New: **Void Bubbler**, a glass water pipe (4 glass, 1 water bucket, 1 iron ingot). Hold right-click to puff. More than 3 puffs a minute makes you cough. Fuel in your other hand is used first.
+  - Shockite Crystal: high jumps, slow falling, night vision and healing, and the smoke slows and weakens hostile mobs in front of you.
+  - Uselessness Essence (also the KubeJS one): for 20 seconds nothing normal hurts you, you hurt nothing, and nearby mobs forget you.

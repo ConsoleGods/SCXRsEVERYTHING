@@ -102,5 +102,14 @@
   "block.scxrs_everything.scxr_lapis_ore": "Scxr Lapis Lazuli Ore",
   "block.scxrs_everything.scxr_diamond_ore": "Scxr Diamond Ore",
   "block.scxrs_everything.deepslate_shockite_ore": "Deepslate Shockite Ore",
-  "block.scxrs_everything.deepslate_scxrity_oreity": "Deepslate Scxrity Oreity"
+  "block.scxrs_everything.deepslate_scxrity_oreity": "Deepslate Scxrity Oreity",
+  "item.scxrs_everything.void_bubbler": "Void Bubbler",
+  "tooltip.scxrs_everything.void_bubbler.1": "Hold right-click to puff. Put the fuel in your other hand to pick it",
+  "tooltip.scxrs_everything.void_bubbler.2": "Shockite Crystal: high jumps, slow falling, night vision, healing",
+  "tooltip.scxrs_everything.void_bubbler.3": "and the smoke slows and weakens mobs in front of you",
+  "tooltip.scxrs_everything.void_bubbler.4": "Uselessness Essence: nothing hurts you, you hurt nothing, mobs forget you",
+  "message.scxrs_everything.void_bubbler.empty": "You need a Shockite Crystal or Uselessness Essence to burn",
+  "message.scxrs_everything.void_bubbler.cough": "*cough cough* Too much void smoke",
+  "tooltip.scxrs_everything.void_bubbler.5": "More than 3 puffs a minute makes you cough",
+  "message.scxrs_everything.void_bubbler.useless": "You feel completely useless."
 }

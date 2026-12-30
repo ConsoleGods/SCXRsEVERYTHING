@@ -1,0 +1,75 @@
+package com.scxr.everything.event;
+
+import com.scxr.everything.ScxrsEverything;
+import com.scxr.everything.item.VoidBubblerItem;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3f;
+
+/** The exhale after a puff from the Void Bubbler: smoke rolls out of the player's mouth and dazes hostile mobs in it. */
+@Mod.EventBusSubscriber(modid = ScxrsEverything.MODID)
+public class BubblerEvents {
+    private static final DustParticleOptions VIOLET = new DustParticleOptions(new Vector3f(0.62F, 0.35F, 0.95F), 1.3F);
+    private static final DustParticleOptions GREY = new DustParticleOptions(new Vector3f(0.55F, 0.52F, 0.60F), 1.3F);
+
+    /** Mobs can't pick a useless player as a target. Bosses still can. */
+    @SubscribeEvent
+    public static void onTarget(LivingChangeTargetEvent event) {
+        if (event.getNewTarget() instanceof ServerPlayer player && event.getEntity().canChangeDimensions()
+                && player.level().getGameTime() < player.getPersistentData().getLong(VoidBubblerItem.IGNORED_UNTIL)) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer player)) return;
+        CompoundTag data = player.getPersistentData();
+        int left = data.getInt(VoidBubblerItem.EXHALE);
+        if (left <= 0) return;
+        if (left == 1) data.remove(VoidBubblerItem.EXHALE); else data.putInt(VoidBubblerItem.EXHALE, left - 1);
+        ServerLevel level = player.serverLevel();
+        boolean useless = data.getBoolean(VoidBubblerItem.USELESS);
+        Vec3 look = player.getLookAngle(), mouth = player.getEyePosition().add(look.scale(0.9)).add(0, -0.45, 0);
+        if (left == VoidBubblerItem.EXHALE_TICKS) level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 1.2F, 0.6F);
+        // count 0 = one particle with an exact velocity, so the smoke really streams forward
+        for (int i = 0; i < 2; i++) {
+            Vec3 v = look.scale(0.10 + level.random.nextDouble() * 0.10).add(level.random.nextGaussian() * 0.012, 0.012 + level.random.nextGaussian() * 0.012, level.random.nextGaussian() * 0.012);
+            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, mouth.x, mouth.y, mouth.z, 0, v.x, v.y, v.z, 1);
+        }
+        double reach = (VoidBubblerItem.EXHALE_TICKS - left) * 0.12;
+        Vec3 p = mouth.add(look.scale(reach));
+        level.sendParticles(useless ? GREY : VIOLET, p.x, p.y, p.z, 2, 0.15 + reach * 0.12, 0.15 + reach * 0.1, 0.15 + reach * 0.12, 0);
+        if (left == VoidBubblerItem.EXHALE_TICKS / 2 && useless) {
+            // you're not worth fighting: mobs around you forget about you (bosses don't)
+            for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(12), m -> m.getTarget() == player && m.canChangeDimensions())) {
+                mob.setTarget(null);
+                mob.setLastHurtByMob(null);
+                mob.getNavigation().stop();
+            }
+        } else if (left == VoidBubblerItem.EXHALE_TICKS / 2) {
+            for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(6), e -> e instanceof Enemy && e.isAlive())) {
+                Vec3 d = e.getBoundingBox().getCenter().subtract(mouth);
+                if (d.length() > 6 || (d.length() > 1.5 && d.normalize().dot(look) < 0.6)) continue;
+                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 2), player);
+                e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 1), player);
+                e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0), player);
+            }
+        }
+    }
+}

@@ -18,6 +18,11 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = ScxrsEverything.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ClientSetup {
     @SubscribeEvent
+    public static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(BubblerClient::registerProperty);
+    }
+
+    @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LordScxrModel.LAYER, LordScxrModel::createLayer);
         event.registerLayerDefinition(VoidBatRenderer.LAYER, VoidBatRenderer::createLayer);
