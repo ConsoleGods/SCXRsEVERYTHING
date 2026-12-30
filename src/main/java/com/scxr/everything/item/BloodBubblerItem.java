@@ -1,5 +1,6 @@
 package com.scxr.everything.item;
 
+import com.scxr.everything.registry.ModEffects;
 import com.scxr.everything.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -35,6 +36,7 @@ public class BloodBubblerItem extends VoidBubblerItem {
         player.getPersistentData().putInt(EXHALE, EXHALE_TICKS);
         player.getPersistentData().putInt(SMOKE_KIND, KIND_BLOOD);
         player.setHealth(player.getMaxHealth());
+        player.addEffect(ModEffects.highOnLife());
         player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 2));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 1));
         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0));

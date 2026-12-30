@@ -1,6 +1,7 @@
 package com.scxr.everything.item;
 
 import com.scxr.everything.client.BubblerClient;
+import com.scxr.everything.registry.ModEffects;
 import com.scxr.everything.registry.ModItems;
 import com.scxr.everything.registry.ModSounds;
 import net.minecraft.ChatFormatting;
@@ -116,6 +117,7 @@ public class VoidBubblerItem extends Item {
         data.putInt(PUFFS, puffs);
         data.putInt(EXHALE, EXHALE_TICKS);
         data.putInt(SMOKE_KIND, useless ? KIND_USELESS : KIND_VOID);
+        player.addEffect(ModEffects.highOnLife());
         if (puffs > 3) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));
