@@ -2,12 +2,12 @@ package com.scxr.everything.event;
 
 import com.scxr.everything.ScxrsEverything;
 import com.scxr.everything.item.VoidBubblerItem;
+import com.scxr.everything.registry.ModSounds;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -48,7 +48,7 @@ public class BubblerEvents {
         int kind = data.getInt(VoidBubblerItem.SMOKE_KIND);
         boolean useless = kind == VoidBubblerItem.KIND_USELESS, blood = kind == VoidBubblerItem.KIND_BLOOD;
         Vec3 look = player.getLookAngle(), mouth = player.getEyePosition().add(look.scale(0.9)).add(0, -0.45, 0);
-        if (left == VoidBubblerItem.EXHALE_TICKS) level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 1.2F, 0.6F);
+        if (left == VoidBubblerItem.EXHALE_TICKS) level.playSound(null, player.blockPosition(), ModSounds.BUBBLER_EXHALE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         // count 0 = one particle with an exact velocity, so the smoke really streams forward
         for (int i = 0; i < 2; i++) {
             Vec3 v = look.scale(0.10 + level.random.nextDouble() * 0.10).add(level.random.nextGaussian() * 0.012, 0.012 + level.random.nextGaussian() * 0.012, level.random.nextGaussian() * 0.012);

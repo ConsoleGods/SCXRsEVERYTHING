@@ -90,5 +90,6 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.5.0.j
 
 ## 1.6.0
 - **Doe**: one of him turns up in every overworld village, also in villages you already explored. Right-click him to talk. He has four deals a day: some things for sale, one thing he wants to buy, and always a compass that points to the nearest Scxr Cathedral. You can haggle up to three times per deal, but it can go wrong. If a deal fails (you say no, push too hard or can't pay) he yells "what's your deal though!" and won't trade for 20 seconds. Nothing in survival can kill him.
+- **High On Life** (by ConsoleGods): smoking a bubbler gives a one minute rainbow trip. The "Distortion Effects" slider turns down the wobble. Both bubblers also have new sounds and a proper smoking pose.
 - Cathedrals are now very rare, only stand on flat ground, and have a paved entrance.
 - Fixed in the cathedral: holes in the walls and around the slanted windows, broken windows behind the altar, floating lamps and blocks, banners and crystals that fell off, side doors that led outside, strange trenches in the ground next to it. The angel statues look like angels now. Cathedrals you already explored keep their old look.

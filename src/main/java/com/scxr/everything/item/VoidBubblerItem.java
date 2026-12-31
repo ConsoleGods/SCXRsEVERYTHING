@@ -1,7 +1,9 @@
 package com.scxr.everything.item;
 
 import com.scxr.everything.client.BubblerClient;
+import com.scxr.everything.registry.ModEffects;
 import com.scxr.everything.registry.ModItems;
+import com.scxr.everything.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -10,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -48,7 +51,8 @@ public class VoidBubblerItem extends Item {
     public VoidBubblerItem(Properties props) { super(props); }
 
     @Override public int getUseDuration(ItemStack stack) { return DRAW_TICKS; }
-    @Override public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.DRINK; }
+    /** Not DRINK: that one adds the gulping sound and the potion wobble. The smoking pose is in BubblerClient. */
+    @Override public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.NONE; }
 
     /** Uselessness Essence: the mod's own, or the one from the user's KubeJS pack. */
     private static boolean isEssence(ItemStack stack) {
@@ -79,15 +83,18 @@ public class VoidBubblerItem extends Item {
         }
         if (player.isUnderWater()) return InteractionResultHolder.fail(stack);
         player.startUsingItem(hand);
-        level.playSound(null, player.blockPosition(), SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.7F, 1.1F);
+        level.playSound(null, player.blockPosition(), ModSounds.BUBBLER_LIGHT.get(), SoundSource.PLAYERS, 0.8F, 1.0F);
         return InteractionResultHolder.consume(stack);
     }
 
     @Override
     public void onUseTick(Level level, LivingEntity user, ItemStack stack, int remaining) {
+        // the body turns with the head, so the pipe stays at the mouth in third person
+        user.yBodyRot = Mth.rotLerp(0.5F, user.yBodyRot, user.getYHeadRot());
         if (!(level instanceof ServerLevel sl)) return;
-        if (remaining % 4 == 0) sl.playSound(null, user.blockPosition(), SoundEvents.BUBBLE_COLUMN_BUBBLE_POP, SoundSource.PLAYERS, 0.9F, 0.7F + sl.random.nextFloat() * 0.5F);
-        if (remaining % 10 == 0) sl.playSound(null, user.blockPosition(), SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 0.35F, 1.6F);
+        // short overlapping pieces instead of one long sound, so it stops when you let go. Gets louder and higher as the chamber fills
+        int drawn = DRAW_TICKS - remaining;
+        if (drawn >= 5 && (drawn - 5) % 10 == 0) sl.playSound(null, user.blockPosition(), ModSounds.BUBBLER_DRAW.get(), SoundSource.PLAYERS, 0.7F + drawn * 0.008F, 0.92F + drawn * 0.005F);
         if (remaining % 3 == 0) {
             Vec3 p = user.getEyePosition().add(user.getLookAngle().scale(0.75)).add(0, -0.35, 0);
             sl.sendParticles(ParticleTypes.SMOKE, p.x, p.y, p.z, 1, 0.04, 0.02, 0.04, 0.004);
@@ -110,6 +117,7 @@ public class VoidBubblerItem extends Item {
         data.putInt(PUFFS, puffs);
         data.putInt(EXHALE, EXHALE_TICKS);
         data.putInt(SMOKE_KIND, useless ? KIND_USELESS : KIND_VOID);
+        player.addEffect(ModEffects.highOnLife());
         if (puffs > 3) {
             player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));

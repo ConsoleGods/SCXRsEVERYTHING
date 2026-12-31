@@ -22,6 +22,10 @@ public class ModSounds {
     /** "What's your deal though!" */
     public static final RegistryObject<SoundEvent> DOE_YELL = register("doe_yell");
 
+    public static final RegistryObject<SoundEvent> BUBBLER_LIGHT = register("bubbler_light");
+    public static final RegistryObject<SoundEvent> BUBBLER_DRAW = register("bubbler_draw");
+    public static final RegistryObject<SoundEvent> BUBBLER_EXHALE = register("bubbler_exhale");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ScxrsEverything.MODID, name)));
     }

@@ -26,6 +26,11 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    public static void reload(net.minecraftforge.client.event.RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener) manager -> HighOnLifeFx.reload());
+    }
+
+    @SubscribeEvent
     public static void layers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LordScxrModel.LAYER, LordScxrModel::createLayer);
         event.registerLayerDefinition(VoidBatRenderer.LAYER, VoidBatRenderer::createLayer);

@@ -43,5 +43,26 @@
     "sounds": [
       "scxrs_everything:doe_yell"
     ]
+  },
+  "bubbler_light": {
+    "subtitle": "subtitles.scxrs_everything.bubbler_light",
+    "sounds": [
+      "scxrs_everything:bubbler_light"
+    ]
+  },
+  "bubbler_draw": {
+    "subtitle": "subtitles.scxrs_everything.bubbler_draw",
+    "sounds": [
+      "scxrs_everything:bubbler_draw_1",
+      "scxrs_everything:bubbler_draw_2",
+      "scxrs_everything:bubbler_draw_3",
+      "scxrs_everything:bubbler_draw_4"
+    ]
+  },
+  "bubbler_exhale": {
+    "subtitle": "subtitles.scxrs_everything.bubbler_exhale",
+    "sounds": [
+      "scxrs_everything:bubbler_exhale"
+    ]
   }
 }
