@@ -1,10 +1,10 @@
-"""The Scxr Cathedral: a giant deepslate cathedral (89 x 113 blocks, towers about 90 high) where Lord Scxr sleeps.
+"""The Scxr Cathedral: a giant deepslate cathedral (89 x 121 blocks, towers about 90 high) where Lord Scxr sleeps.
 Built as a voxel model, then cut into 32x32 tiles so world generation stays fast. North (z=0) is the apse, south the gate."""
 import json, math, os, sys
 import numpy as np, nbtlib
 from nbtlib import Compound, List, Int, Double, String, Byte, Float
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src/main/resources/data/scxrs_everything"); M = "scxrs_everything"
-W, L, H, CX, F = 89, 113, 100, 44, 2            # F = floor layer; you stand on F+1
+W, L, H, CX, F = 89, 121, 100, 44, 2            # F = floor layer; you stand on F+1
 CZ = 48; R8 = 17                                # crossing (the arena): octagon of inner radius 17
 rng = np.random.default_rng(373737); PAL = ["", "minecraft:air"]; IDX = {"": 0, "minecraft:air": 1}
 A = np.zeros((H, L, W), np.int32); NBT = {}
@@ -57,11 +57,14 @@ SH = grow(I, 2) & ~I
 oct2 = (OCT <= shrink+2) & (OCT > shrink) & (Y > F+30) & (Y <= DRUM+15); SH |= oct2 & ~I
 for tx, tz in TW: SH |= (np.maximum(np.abs(X-tx), np.abs(Z-tz)) <= 6) & (Y <= F+62) & ~I
 SH |= (AX <= 10) & (Z >= 102) & (Z <= 106) & (Y <= F+36)                                  # west front between the towers
+band = (Y > F) & (Y <= F+33) & (OCT > R8)                                                  # full-height clerestory walls, also between the vault bays
+SH |= band & (AX >= 10) & (AX <= 11) & (((Z >= 59) & (Z <= 101)) | ((Z >= 20) & (Z <= 37))) & ~I
+SH |= band & (np.abs(DZ) >= 10) & (np.abs(DZ) <= 11) & (AX >= 12) & (AX <= 41) & ~I
 SH &= ~((OCT <= 6.5) & (Y > DRUM+10))                                                      # open eye at the top of the dome
 def masonry(mask, base="deepslate_bricks"):
     r = rng.random(A.shape); h = Y/60
     A[mask] = bid(base); A[mask & (r < .16)] = bid("cracked_deepslate_bricks"); A[mask & (r > .90-.25*np.clip(h, 0, 1))] = bid("deepslate_tiles"); A[mask & (r > .975)] = bid("cracked_deepslate_tiles")
-    A[mask & (Y < F+5) & (r < .34)] = bid("cobbled_deepslate"); A[mask & (Y < F+3) & (r < .16)] = bid("deepslate[axis=y]")
+    A[mask & (Y < F+5) & (r < .34)] = bid("cobbled_deepslate"); A[mask & (Y < F+3) & (r < .16)] = bid("polished_deepslate")
 masonry(SH); A[I] = AIR
 foot = grow(np.broadcast_to((SH | I).any(0), A.shape), 1); A[(Y <= F) & foot] = bid("deepslate_bricks"); A[(Y == 0) & foot] = bid("cobbled_deepslate")
 outside = lambda x, y, z: get(x, y, z) == 0
@@ -99,9 +102,26 @@ def lancet(cells, cu, half, y0, y1, colors, mull=True, depth=None):
             else:
                 k = (abs(u)+(y-y0)//2) % 3; s = GL(colors[k]) 
                 if (y-y0) % 5 == 1 and abs(u) == max(1, half//2): s = GL("pink" if colors[0] != "red" else "orange")
-            for i, (x, yy, z) in enumerate(c): put(x, yy, z, s if i == len(c)//2 else "light[level=13,waterlogged=false]" if i == len(c)-1 and u % 2 == 0 and y % 3 == 0 else "air")
+            for i, (x, yy, z) in enumerate(c): put(x, yy, z, s if i == len(c)//2 else "light[level=13,waterlogged=false]" if i == len(c)-1 and u % 2 == 0 and y % 3 == 0 and i > 1 else "air")
         # sill and hood
         inner = cells(u, y0-1)[0]; put(*inner, SLAB(P, "top"))
+def oblique(cx, cz, a, r0, off, half, y0, y1, colors):
+    """pointed window in a wall facing any direction; the pane is thick enough to have no gaps on a slant"""
+    n, t = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a)); th = abs(n[0])+abs(n[1])
+    for x in range(W):
+        for z in range(L):
+            d, u = (x-cx)*n[0]+(z-cz)*n[1]-r0, (x-cx)*t[0]+(z-cz)*t[1]-off
+            if abs(u) > half+.5 or d <= -.01 or d > 3.2: continue
+            if cz == CZ and y0 < F+35 and (abs(x-CX) <= 11 or abs(z-CZ) <= 11): continue      # these belong to the walls of the nave and transepts
+            top = y1-(1-prof(u/(half+.9)))*(half*1.9)
+            for y in range(y0, int(top)+1):
+                if I[y, z, x]: continue
+                if d < th:
+                    q = y-y0; ui = int(round(u))
+                    if q % 6 == 5 and y < y1-half: b = "polished_deepslate"
+                    else: b = GL(("pink" if colors[0] != "red" else "orange") if q % 6 == 2 and abs(ui) == max(1, int(half)//2) else colors[(abs(ui)+q//2) % 3])
+                    put(x, y, z, b)
+                elif get(x, y, z) > 1: put(x, y, z, "light[level=13,waterlogged=false]" if (x+y+z) % 4 == 0 else "air")
 def rose(cells, rad, cy):
     for u in range(-rad-1, rad+2):
         for v in range(-rad-1, rad+2):
@@ -134,12 +154,12 @@ for spans in (BAYS, CHOIR):
                 put(CX+s*10, F+19, z, STAIR(P, "east" if s > 0 else "west", "top")); put(CX+s*10, F+16, z, candle(3) if rng.random() < .6 else SLAB(P))
                 for q in (-1, 1): 
                     for y in range(F+16, F+19): put(CX+s*10, y, z+q, WALL(P) if y < F+18 else "chiseled_deepslate")
-            lancet(lambda u, y, s=s, m=int(round(mid)): [(CX+s*(10+i), y, m+u) for i in range(3)], 0, 3 if spans is BAYS else 2, F+22, F+30, ("purple", "magenta", "blue"))
+            lancet(lambda u, y, s=s, m=int(round(mid)): [(CX+s*(10+i), y, m+u) for i in range(2 if bi == 3 and spans is BAYS else 3)], 0, 3 if spans is BAYS else 2, F+22, F+30, ("purple", "magenta", "blue"))
             if aisle: lancet(lambda u, y, s=s, m=int(round(mid)): [(CX+s*(18+i), y, m+u) for i in range(3)], 0, 2, F+5, F+12, ("magenta", "purple", "red"))
 for k in range(7):                                                        # apse: seven tall lancets
     a = -math.pi*(k+.5)/7
     if k == 3: continue
-    lancet(lambda u, y, a=a: [(CX+math.cos(a)*(9.9+i)-math.sin(a)*u, y, 20+math.sin(a)*(9.9+i)+math.cos(a)*u) for i in (0, .8, 1.6, 2.4)], 0, 1, F+8, F+27, ("red", "purple", "magenta"), False)
+    oblique(CX, 20, a, 9.0, 0, 1.3, F+8, F+27, ("red", "purple", "magenta"))
 rose(lambda u, y: [(CX+u, y, 10-i) for i in (0, 1, 2)], 4, F+24)
 for s in (-1, 1):                                                         # transept ends: a great rose over five lancets
     rose(lambda u, y, s=s: [(CX+s*(41+i), y, CZ+u) for i in range(3)], 7, F+22)
@@ -149,7 +169,7 @@ for s in (-1, 1):                                                         # tran
         for t in (-1, 1): lancet(lambda u, y, s=s, m=m, t=t: [(CX+s*m+u, y, CZ+t*(10+i)) for i in range(3)], 0, 2, F+7, F+29, ("purple", "blue", "magenta"))
 for k in range(8):                                                        # drum of the dome
     a = k*math.pi/4; n, t = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
-    lancet(lambda u, y, n=n, t=t: [(CX+n[0]*(R8+1+i)+t[0]*u, y, CZ+n[1]*(R8+1+i)+t[1]*u) for i in (-.4, .3, 1, 1.7, 2.3)], 0, 3, F+38, F+49, ("red", "magenta", "purple"))
+    oblique(CX, CZ, a, R8+.01, 0, 3, F+38, F+49, ("red", "magenta", "purple"))
 shell = SH & (OCT <= shrink+2) & (OCT > shrink) & (Y > DRUM+2) & (Y <= DRUM+13)
 for y, z, x in np.argwhere(shell):
     a = math.atan2(z-CZ, x-CX); u = (a/(math.pi/4)+.5) % 1; ring = (y-DRUM) % 5 == 0
@@ -158,8 +178,8 @@ for y, z, x in np.argwhere(shell):
 for k in (1, 3, 5, 7):                                                    # slanted walls: a glowing arch behind each angel, twin lancets above
     a = k*math.pi/4; n, t = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
     cells = lambda u, y, n=n, t=t: [(CX+n[0]*(R8+i)+t[0]*u*.72, y, CZ+n[1]*(R8+i)+t[1]*u*.72) for i in (.3, .9, 1.5, 2.1, 2.7)]
-    lancet(cells, 0, 5, F+3, F+15, ("red", "orange", "magenta"), False)
-    for off in (-5, 5): lancet(lambda u, y, off=off, c=cells: c(u+off, y), 0, 3, F+18, F+31, ("purple", "magenta", "blue"), False)
+    oblique(CX, CZ, a, R8+.01, 0, 3.6, F+3, F+14, ("red", "orange", "magenta"))
+    for off in (-2.6, 2.6): oblique(CX, CZ, a, R8+.01, off, 1.6, F+18, F+31, ("purple", "magenta", "blue"))
     for u in range(-9, 10):
         for y in (F+16, F+17): x_, _, z_ = cells(u, y)[0]; soft(x_-n[0]*.6, y, z_-n[1]*.6, "chiseled_deepslate" if y == F+16 and u % 3 == 0 else "polished_deepslate" if y == F+16 else SLAB(P))
 rose(lambda u, y: [(CX+u, y, 102+i) for i in range(5)], 8, F+26)          # west front
@@ -327,7 +347,7 @@ for t in np.linspace(0, 2*math.pi, 200):
     for y in (DRUM+14, DRUM+15, DRUM+16): put(CX+math.cos(t)*7.2, y, CZ+math.sin(t)*7.2, "crying_obsidian" if y == DRUM+15 and int(t*12) % 3 == 0 else "polished_deepslate")
 for k in range(16):
     a = k*math.pi/8; h = 9 if k % 2 == 0 else 5
-    for q in range(h): r = 7.2+q*.12-(q/h)**2*1.8; put(CX+math.cos(a)*r, DRUM+17+q, CZ+math.sin(a)*r, "polished_deepslate" if q < 2 else WALL(B) if q < h-1 else "amethyst_cluster[facing=up,waterlogged=false]")
+    for q in range(h): r = 7.2+min(q, h-2)*.12-(min(q, h-2)/h)**2*1.8; put(CX+math.cos(a)*r, DRUM+17+q, CZ+math.sin(a)*r, "polished_deepslate" if q < 2 else WALL(B) if q < h-1 else "amethyst_cluster[facing=up,waterlogged=false]")
 # towers
 for tx, tz in TW:
     s = 1 if tx > CX else -1
@@ -367,7 +387,7 @@ for tx, tz in TW:
         for dz in range(-4, 5):
             if not (max(abs(dx), abs(dz)) == 4 and (dx, dz) in path[(43*2) % 32-12:(43*2) % 32+4]) : put(tx+dx, F+45, tz+dz, "deepslate_tiles" if (dx+dz) % 2 else "polished_deepslate")
     for dx, dz in ((-2, -2), (2, 2), (0, 0), (-2, 2), (2, -2)): put(tx+dx, F+60, tz+dz, "polished_deepslate"); [put(tx+dx, y, tz+dz, CHAIN) for y in range(F+56, F+60)]; put(tx+dx, F+55, tz+dz, "bell[attachment=ceiling,facing=north,powered=false]" if dx or dz else LANT)
-    for y in range(F+6, F+44, 9): put(tx, y+3, tz, LANT); [put(tx, q, tz, CHAIN) for q in range(y+4, y+9)]
+    for y in range(F+6, F+44, 9): put(tx, y+3, tz, LANT if y == F+6 else CHAIN); [put(tx, q, tz, CHAIN) for q in range(y+4, min(y+12, F+45))]; put(tx, y+3, tz+1, "light[level=12,waterlogged=false]")
     # spire: eight-sided, with crockets on the edges, lucarnes and a black star
     for k in range(29):
         r = 6.4*(1-k/29)
@@ -414,10 +434,18 @@ for (u, y) in [(u, y) for u in range(-3, 4) for y in range(F+40, F+47)]:
     if math.hypot(u, y-F-43) <= 3.2: put(CX+u, y, 106, "obsidian" if math.hypot(u, y-F-43) < 1.2 else "shroomlight" if math.hypot(u, y-F-43) < 2 else GL("red"))
 for k in range(6):                                                        # steps and lamps in front
     for u in range(-9-k, 10+k):
-        z = 107+k; [put(CX+u, y, z, "deepslate_bricks") for y in range(0, max(1, F-k//2)) if get(CX+u, y, z) <= 1]
-        if k % 2 == 0 and F-k//2 >= 0 and get(CX+u, F-k//2, z) <= 1: put(CX+u, F-k//2, z, STAIR(P, "north"))
-        elif F-k//2 >= 0 and get(CX+u, F-k//2, z) <= 1: put(CX+u, F-k//2, z, SLAB(P))
+        z = 107+k; [put(CX+u, y, z, "deepslate_bricks") for y in range(0, max(1, F-min(k//2, 1))) if get(CX+u, y, z) <= 1]
+        if k < 3 and get(CX+u, F-(k+1)//2, z) <= 1: put(CX+u, F-(k+1)//2, z, SLAB(P, "bottom" if k == 0 else "top") if k < 2 else STAIR(P, "north"))
+        elif k >= 3: put(CX+u, F-1, z, "deepslate_tiles" if (u+z) % 2 else "polished_deepslate")
         for y in range(F+1, F+7): get(CX+u, y, z) == 0 and put(CX+u, y, z, "air")
+for z in range(113, 121):                                                 # paved forecourt, so nothing grows in front of the gate
+    for u in range(-14, 15):
+        put(CX+u, 0, z, "cobbled_deepslate"); edge_ = abs(u) == 14 or z == 120
+        put(CX+u, 1, z, "polished_deepslate" if edge_ else "chiseled_deepslate" if abs(u) <= 1 and z % 3 == 0 else "deepslate_tiles" if (u+z) % 2 else "deepslate_bricks")
+        for y in range(2, F+8): put(CX+u, y, z, "air")
+for s in (-1, 1):
+    for z in (114, 119):
+        put(CX+s*12, 2, z, "chiseled_deepslate"); put(CX+s*12, 3, z, WALL(P)); put(CX+s*12, 4, z, LANTS)
 for s in (-1, 1):
     for u in (6, 10):
         for y in range(F-1, F+4): put(CX+s*u, y, 111, WALL(P) if y > F else "polished_deepslate")
@@ -471,21 +499,25 @@ for u in range(-7, 8):                                                    # rere
     else: soft(CX+u, g+3, 13, candle(3)); soft(CX+u, g+2, 13, STAIR(P, "north", "top"))
 for y in range(g+3, g+8): put(CX, y, 12, "obsidian" if y < g+7 else "shroomlight"); 
 def statue(x, y, z, f):
-    """winged knight, about nine high, leaning on a sword"""
+    """hooded angel in a long robe, hands on a sword, wings raised behind it; about eleven high"""
     vx, vz = {"south": (0, 1), "north": (0, -1), "east": (1, 0), "west": (-1, 0)}[f]; px, pz = -vz, vx; opp = {"south": "north", "north": "south", "east": "west", "west": "east"}[f]
+    side = lambda a: {(1, 0): "east", (-1, 0): "west", (0, 1): "south", (0, -1): "north"}[(px*a, pz*a)]
     q = lambda a, h, b, s: put(x+px*a+vx*b, y+h, z+pz*a+vz*b, s)
     for a in range(-2, 3):
         for b in (-1, 0, 1): q(a, 0, b, "chiseled_deepslate" if b == 1 and a % 2 == 0 else "polished_deepslate")
-    left, right = {"south": ("east", "west"), "north": ("west", "east"), "east": ("north", "south"), "west": ("south", "north")}[f]
-    for a in (-1, 0, 1): q(a, 1, 0, "calcite"); q(a, 2, 0, "polished_diorite" if a else "calcite"); q(a, 1, 1, STAIR("diorite", opp))
-    for h in (3, 4, 5): q(0, h, 0, "calcite"); [q(a, h, 0, WALL("diorite") if h < 5 else "polished_diorite") for a in (-1, 1)]
-    q(0, 6, 0, "calcite"); q(0, 7, 0, SLAB("polished_blackstone_brick")); q(0, 6, 1, f"wither_skeleton_wall_skull[facing={f}]")
-    for a in (-1, 1): q(a*2, 5, 0, STAIR(P, right if a > 0 else left, "top")) if False else q(a*2, 5, 0, WALL("diorite"))
-    for a in (-1, 1):                                                     # wings
-        for k, (w, h0, h1) in enumerate(((2, 5, 7), (3, 6, 9), (4, 5, 9), (5, 3, 8))):
-            for h in range(h0, h1+1): q(a*w, h, -1, "polished_blackstone" if h < h1 else WALL("polished_blackstone")) if True else None
-    for h in range(1, 5): q(0, h, 2, WALL(B) if h < 4 else "end_rod[facing=down]" if False else "chain[axis=y,waterlogged=false]" if h == 4 and False else WALL(B))
-    q(-1, 4, 2, WALL("diorite")); q(1, 4, 2, WALL("diorite")); q(0, 5, 2, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+    for a in (-1, 0, 1): q(a, 1, 0, "polished_diorite"); q(a, 1, 1, STAIR("polished_diorite", opp)); q(a, 2, 0, "calcite" if a == 0 else "polished_diorite")
+    for a in (-1, 1):                                                     # robe narrows to the waist, then shoulders and sleeves
+        q(a, 3, 0, STAIR("polished_diorite", side(-a))); q(a, 4, 0, STAIR("polished_diorite", side(-a), "top")); q(a, 5, 0, STAIR("polished_diorite", side(-a))); q(a, 4, 1, STAIR("polished_diorite", side(-a), "top"))
+    for h in (3, 4, 5): q(0, h, 0, "calcite" if h != 5 else "polished_diorite")
+    q(0, 6, 0, "smooth_quartz"); q(0, 7, 0, STAIR("polished_deepslate", opp)); q(0, 6, -1, "polished_deepslate"); q(0, 5, -1, "polished_deepslate"); q(0, 4, -1, "polished_deepslate")
+    q(0, 4, 1, SLAB("polished_diorite", "top")); q(0, 5, 1, "lightning_rod[facing=up,powered=false,waterlogged=false]")
+    for h in (1, 2, 3): q(0, h, 1, "chain[axis=y,waterlogged=false]" if h > 1 else STAIR("polished_diorite", opp))
+    for a in (-1, 1):                                                     # wings: long feathers, white at the tips
+        for w, h0, h1 in ((1, 4, 7), (2, 4, 9), (3, 5, 10), (4, 6, 10), (5, 8, 9)):
+            for h in range(h0, h1+1):
+                b = "polished_andesite" if w < 3 and h < h1 else "polished_diorite" if h < h1 else STAIR("polished_diorite", side(-a))
+                if h == h0 and w > 1: b = STAIR("polished_diorite", side(-a), "top")
+                q(a*w, h, -1, b)
 for sx, sz, f in ((-1, -1, "east"), (1, -1, "west"), (-1, 1, "east"), (1, 1, "west")): statue(CX+sx*12, F+1, CZ+sz*11, f)
 for s in (-1, 1): statue(CX+s*38, F+1, CZ, "east" if s < 0 else "west")
 # tombs in the transepts, chapels along the aisles
@@ -506,7 +538,7 @@ for s in (-1, 1):
     # pulpit at the edge of the crossing
 for k, (dx, dz) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))): [put(CX-8+dx, y, 33+dz, OAK+"_planks" if y < F+4 else "air") for y in range(F+1, F+5)]
 for dx, dz in ((-1, 0), (-1, 1), (0, 2), (1, 2), (2, 1), (0, -1), (1, -1)): get(CX-8+dx, F+4, 33+dz) == AIR and put(CX-8+dx, F+4, 33+dz, OAK+"_fence[east=false,north=false,south=false,west=false,waterlogged=false]")
-put(CX-7, F+4, 34, "lectern[facing=south,has_book=false,powered=false]"); [put(CX-6+k, F+1+(2-k), 33, STAIR(OAK, "west")) for k in range(3)]
+put(CX-7, F+4, 34, "lectern[facing=south,has_book=false,powered=false]"); [(put(CX-6+k, F+1+(2-k), 33, STAIR(OAK, "west")), [put(CX-6+k, y, 33, OAK+"_planks") for y in range(F+1, F+1+(2-k))]) for k in range(3)]
 # organ loft over the gate: exactly 37 pipes
 for u in range(-9, 10):
     for z in (97, 98, 99, 100, 101): I[F+13, z, CX+u] and put(CX+u, F+13, z, OAK+"_planks" if z > 97 else "polished_deepslate")
@@ -522,18 +554,21 @@ for z, us in ((100, range(-9, 10)), (99, [u for u in range(-9, 10) if u != 0])):
         put(CX+u, F+14+h, z, "lightning_rod[facing=up,powered=false,waterlogged=false]"); pipes += 1
 for u in (-1, 0, 1): put(CX+u, F+14, 98, STAIR(OAK, "north") if u == 0 else SLAB(OAK, "top"))
 # chandeliers
+def ring(cx, cz, r, y, b):                                                # unbroken circle: every piece touches the next
+    for x in range(int(cx-r)-1, int(cx+r)+2):
+        for z in range(int(cz-r)-1, int(cz+r)+2):
+            if abs(math.hypot(x-cx, z-cz)-r) <= .62: soft(x, y, z, b)
 def chandelier(x, z, y, r, n):
     top = np.nonzero(I[:, z, x])[0].max()
     for q in range(y+1, top+1): put(x, q, z, CHAIN)
     put(x, y, z, "polished_deepslate"); put(x, y-1, z, LANT); put(x, y+1, z, "polished_deepslate")
-    for t in np.linspace(0, 2*math.pi, 60): soft(x+math.cos(t)*r, y, z+math.sin(t)*r, WALL(P))
+    ring(x, z, r, y, WALL(P))
     for k in range(n):
         a = k*2*math.pi/n; px, pz = int(round(x+math.cos(a)*r)), int(round(z+math.sin(a)*r)); put(px, y, pz, "gilded_blackstone"); put(px, y+1, pz, candle(4)); put(px, y-1, pz, LANT)
         for t in np.linspace(.2, .9, 8): k % (n//4) == 0 and soft(x+math.cos(a)*r*t, y, z+math.sin(a)*r*t, WALL(P))
 for (a, b) in BAYS[:3]+CHOIR[1:]: chandelier(CX, int(round((a+b)/2)), F+21, 4, 8)
 for s in (-1, 1): chandelier(CX+s*30, CZ, F+17, 4, 8)
-for t in np.linspace(0, 2*math.pi, 220):                                  # crown of light under the dome, hung from the drum
-    soft(CX+math.cos(t)*12, F+33, CZ+math.sin(t)*12, WALL(P))
+ring(CX, CZ, 12, F+33, WALL(P))                                           # crown of light under the dome, hung from the drum
 for k in range(16):
     a = k*math.pi/8; x, z = int(round(CX+math.cos(a)*12)), int(round(CZ+math.sin(a)*12)); put(x, F+33, z, "chiseled_deepslate"); put(x, F+34, z, candle(4)); put(x, F+32, z, LANT)
     if k % 2 == 0:
@@ -579,9 +614,21 @@ def passage(x0, x1, z0, z1, y0=F+1, h=5):                                  # arc
     for x in range(x0, x1+1):
         for z in range(z0, z1+1): get(x, y0+h, z) <= 1 and put(x, y0+h, z, "deepslate_bricks")
 for s in (-1, 1):
-    a, b = sorted((CX+s*13, CX+s*15))
-    passage(a, b, 33, 38); passage(a, b, 58, 64); passage(a, b, 93, 95)
-    put(CX+s*14, F+5, 35, LANT); put(CX+s*14, F+5, 61, LANT)
+    a, b = sorted((CX+s*13, CX+s*15)); passage(a, b, 93, 95)
+    for m in (1, -1):                                                     # vestries joining the aisles to the transepts (mirrored north and south)
+        zz = lambda z: z if m == 1 else 2*CZ-z+1                          # aisle ends at 32 | starts at 65; transept wall 37-38 | 58-59
+        for ax_ in range(12, 26):
+            for z in range(33, 39):
+                for y in range(F, F+8):
+                    x, zq = CX+s*ax_, zz(z)
+                    if I[y, zq, x] or math.hypot(0, 0) or (ax_+abs(zq-CZ))/1.4142 <= R8+1.42: continue
+                    room = 16 <= ax_ <= 23 and 34 <= z <= 36 and F < y < F+6
+                    door = y < F+5 and y > F and ((16 <= ax_ <= 17 and z <= 34) or (20 <= ax_ <= 22 and z >= 36))
+                    if room or door: put(x, y, zq, "air")
+                    elif y == F: put(x, y, zq, "polished_deepslate" if (ax_+z) % 2 else "deepslate_tiles")
+                    elif y == F+7: get(x, y, zq) == 0 and put(x, y, zq, SLAB(T))
+                    elif get(x, y, zq) <= 1 or z <= 37: put(x, y, zq, "deepslate_bricks" if (ax_+z+y) % 5 else "cracked_deepslate_bricks")
+        put(CX+s*20, F+5, zz(35), LANT); put(CX+s*23, F+1, zz(35), "bookshelf"); put(CX+s*23, F+2, zz(35), candle(3)); put(CX+s*23, F+1, zz(34), "barrel[facing=up,open=false]")
 passage(CX+10, CX+11, 97, 98, F+14, 3)                                    # from the right tower's stairs to the organ
 # unseen lights, so the stone can be read without killing the mood
 for y in range(F+4, DRUM+12, 7):
@@ -591,6 +638,43 @@ for y in range(F+4, DRUM+12, 7):
 for _ in range(150):                                                      # dust and cobwebs high in the corners
     z, x = rng.integers(4, 102), rng.integers(4, W-4); col = np.nonzero(I[:, z, x])[0]
     if len(col) and get(x, col.max(), z) == AIR and sum(get(x+a, col.max(), z+b) > 1 for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 2: put(x, col.max(), z, "cobweb")
+# ================================================================== 7b. nothing loose, nothing open
+for y, z, x in np.argwhere(A == bid("amethyst_cluster[facing=up,waterlogged=false]")):    # crystals fall off thin posts, so those get a light rod
+    b_ = PAL[A[y-1, z, x]]
+    if "wall" in b_ or "slab" in b_ or "stairs" in b_ or A[y-1, z, x] <= 1: put(x, y, z, "end_rod[facing=up]")
+from collections import deque
+D6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)); inside = lambda p: 0 <= p[0] < H and 0 <= p[1] < L and 0 <= p[2] < W
+def open_ids(): return np.isin(A, [i for i, p in enumerate(PAL) if p in ("", "minecraft:air") or p.startswith("minecraft:light[")])
+def flood(start, ok, stop=None):
+    seen = np.zeros(A.shape, bool); q = deque(); hits = []
+    for p in start: seen[p] = True; q.append(p)
+    while q:
+        c = q.popleft()
+        for d in D6:
+            n = (c[0]+d[0], c[1]+d[1], c[2]+d[2])
+            if not inside(n) or seen[n] or not ok[n]: continue
+            if stop is not None and stop[n]: hits.append((c, n)); continue
+            seen[n] = True; q.append(n)
+    return seen, hits
+def loose():
+    ok = ~open_ids(); seen, _ = flood([(0, z, x) for z, x in np.argwhere(ok[0])], ok); return np.argwhere(ok & ~seen)
+planned = (Y >= DRUM+9) & (OCT <= 10) | (Z >= 94) & (Y >= F+45) & (np.abs(AX-16) <= 7) | (Z >= 99) & (AX <= 3) & (Y <= F+10)      # the open eye, the belfries, the gate
+def gaps():
+    ok = np.pad(open_ids(), 1, constant_values=True)
+    global A_; q = [p for p in np.ndindex(1, L, W) if False]
+    border = np.zeros(A.shape, bool); border[-1] = border[:, 0] = border[:, -1] = border[:, :, 0] = border[:, :, -1] = True
+    o = open_ids(); start = [tuple(p) for p in np.argwhere(border & o & ~I)]; return [h for h in flood(start, o, I)[1] if not planned[h[1]]]
+print("before the check: loose", len(loose()), "open", len(gaps()))
+for _ in range(12):
+    lo = loose()
+    for y, z, x in lo: put(x, y, z, "air" if I[y, z, x] else ""); A[y, z, x] = AIR if I[y, z, x] else 0
+    g_ = gaps()
+    if "--gaps" in sys.argv and _ == 0: from collections import Counter as C_; print(C_((int(c[0]), int(c[1]), int(c[2])) for c, n in g_).most_common(200))
+    if not g_ and not len(lo): break
+    for c, n in g_:
+        near = [PAL[A[c[0]+d[0], c[1]+d[1], c[2]+d[2]]] for d in D6 if inside((c[0]+d[0], c[1]+d[1], c[2]+d[2]))]; gl = [b for b in near if "glass" in b]
+        put(c[2], c[0], c[1], gl[0] if gl else "deepslate_bricks")
+bad = len(loose()), len(gaps()); print("after: loose %d open %d" % bad); assert bad == (0, 0)
 # ================================================================== 8. write tiles
 def nbt_state(s):
     n, _, p = s.partition("["); e = {"Name": String(n)}
@@ -617,4 +701,4 @@ cnt = Counter({PAL[i].split("[")[0].replace("minecraft:", ""): 0 for i in range(
 for i, k in zip(u, n): i > 1 and cnt.update({PAL[i].split("[")[0].replace("minecraft:", ""): int(k)})
 sol = sum(cnt.values()); deep = sum(v for k, v in cnt.items() if "deepslate" in k)
 print("tiles", len(tiles), "blocks", sol, "air", int((A == 1).sum()), "deepslate %.0f%%" % (100*deep/sol), "kinds", len([k for k in cnt if cnt[k]]), "pipes", pipes, "height", int(np.nonzero((A > 1).any((1, 2)))[0].max())); print(tiles)
-if "--npz" in sys.argv: np.savez_compressed("/tmp/cath.npz", A=A, pal=np.array(PAL))
+if "--npz" in sys.argv: np.savez_compressed("/tmp/cath.npz", A=A, I=I, pal=np.array(PAL))

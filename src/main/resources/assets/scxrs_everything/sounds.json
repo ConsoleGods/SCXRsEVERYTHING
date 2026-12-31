@@ -38,6 +38,12 @@
       "scxrs_everything:sin_cut"
     ]
   },
+  "doe_yell": {
+    "subtitle": "subtitles.scxrs_everything.doe_yell",
+    "sounds": [
+      "scxrs_everything:doe_yell"
+    ]
+  },
   "bubbler_light": {
     "subtitle": "subtitles.scxrs_everything.bubbler_light",
     "sounds": [

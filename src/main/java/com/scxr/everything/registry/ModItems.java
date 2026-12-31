@@ -65,6 +65,7 @@ public class ModItems {
     public static final RegistryObject<Item> BLOOD_BUBBLER = ITEMS.register("blood_bubbler", () -> new BloodBubblerItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
 
     // ---- spawn eggs ----
+    public static final RegistryObject<Item> DOE_SPAWN_EGG = ITEMS.register("doe_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.DOE, 0x6B4A2C, 0xE8B93F, new Item.Properties()));
     public static final RegistryObject<Item> SHADOW_WOLF_SPAWN_EGG = ITEMS.register("shadow_wolf_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.SHADOW_WOLF, 0x050308, 0xE01B3C, new Item.Properties()));
     public static final RegistryObject<Item> CAPTAIN_47_SPAWN_EGG = ITEMS.register("captain_47_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.CAPTAIN_47, 0x14213A, 0xC9963B, new Item.Properties()));
     public static final RegistryObject<Item> PIPE_DECKHAND_SPAWN_EGG = ITEMS.register("pipe_deckhand_spawn_egg", () -> new net.minecraftforge.common.ForgeSpawnEggItem(ModEntities.PIPE_DECKHAND, 0xC9963B, 0x5FF6E8, new Item.Properties()));

@@ -8,6 +8,7 @@ import com.scxr.everything.entity.ShadowWolfEntity;
 import com.scxr.everything.entity.SinCutsEntity;
 import com.scxr.everything.entity.PipeCrewEntity;
 import com.scxr.everything.entity.CobbleShotEntity;
+import com.scxr.everything.doe.DoeEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
@@ -55,6 +56,10 @@ public class ModEntities {
             EntityType.Builder.<CobbleShotEntity>of(CobbleShotEntity::new, MobCategory.MISC).sized(0.35F, 0.35F)
                     .clientTrackingRange(4).updateInterval(5).build("cobble_shot"));
 
+    /** Doe, the dealer. One per village. */
+    public static final RegistryObject<EntityType<DoeEntity>> DOE = ENTITIES.register("doe", () ->
+            EntityType.Builder.<DoeEntity>of(DoeEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).fireImmune().clientTrackingRange(10).build("doe"));
+
     @SubscribeEvent
     public static void spawnRules(SpawnPlacementRegisterEvent event) {
         for (EntityType<PipeCrewEntity> type : java.util.List.of(CAPTAIN_47.get(), PIPE_DECKHAND.get())) {
@@ -67,6 +72,7 @@ public class ModEntities {
         event.put(LORD_SCXR.get(), LordScxrEntity.createAttributes().build());
         event.put(SHADOW_WOLF.get(), ShadowWolfEntity.createAttributes().build());
         event.put(CAPTAIN_47.get(), PipeCrewEntity.captain().build());
+        event.put(DOE.get(), DoeEntity.createAttributes().build());
         event.put(PIPE_DECKHAND.get(), PipeCrewEntity.deckhand().build());
     }
 }
