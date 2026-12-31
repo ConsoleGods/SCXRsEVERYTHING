@@ -3,6 +3,7 @@ package com.scxr.everything;
 import com.scxr.everything.pipeslop.PipeSlopNetwork;
 import com.scxr.everything.registry.ModBlocks;
 import com.scxr.everything.registry.ModCreativeTabs;
+import com.scxr.everything.registry.ModEffects;
 import com.scxr.everything.registry.ModEntities;
 import com.scxr.everything.registry.ModItems;
 import com.scxr.everything.registry.ModSounds;
@@ -21,6 +22,7 @@ public class ScxrsEverything {
         ModCreativeTabs.TABS.register(bus);
         ModSounds.SOUNDS.register(bus);
         ModEntities.ENTITIES.register(bus);
+        ModEffects.EFFECTS.register(bus);
         com.scxr.everything.registry.ModStructures.TYPES.register(bus);
         com.scxr.everything.registry.ModStructures.PIECES.register(bus);
         PipeSlopNetwork.register();

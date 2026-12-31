@@ -58,7 +58,9 @@ def model():
          "gui": {"rotation": [18, 150, 0], "translation": [0, -.4, 0], "scale": [.66]*3}, "ground": {"translation": [0, 3, 0], "scale": [.45]*3}, "fixed": {"rotation": [0, 0, 0], "translation": [0, -.5, 0], "scale": [.62]*3}}
     for lit in (False, True):
         s = "_lit" if lit else ""; B = M+":item/bubbler/"
-        m = {"gui_light": "front", "render_type": "minecraft:translucent", "textures": {"glass": B+"glass", "neck": B+"neck", "steel": B+"steel", "water": B+"water"+s, "ember": B+"ember"+s, "particle": B+"glass"}, "elements": elements(lit), "display": D}
+        m = {"gui_light": "front", "render_type": "minecraft:translucent", "textures": {"glass": B+"glass", "neck": B+"neck", "steel": B+"steel", "water": B+"water"+s, "ember": B+"ember"+s, "particle": B+"glass"}, "elements": elements(lit), "display": dict(D)}
+        # lit = being smoked: in third person the mouthpiece sits on the player's mouth
+        if lit: m["display"].update({f"thirdperson_{h}hand": {"rotation": [46.61, -23.35, 19.39], "translation": [.05, -3.04, -1.95], "scale": [.62]*3} for h in ("right", "left")})
         if not lit: m["overrides"] = [{"predicate": {M+":lit": 1}, "model": M+":item/void_bubbler_lit"}]
         wj(f"{ROOT}/models/item/void_bubbler{s}.json", m)
 def data():

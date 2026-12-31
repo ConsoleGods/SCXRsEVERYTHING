@@ -103,6 +103,7 @@
   "block.scxrs_everything.scxr_diamond_ore": "Scxr Diamond Ore",
   "block.scxrs_everything.deepslate_shockite_ore": "Deepslate Shockite Ore",
   "block.scxrs_everything.deepslate_scxrity_oreity": "Deepslate Scxrity Oreity",
+  "effect.scxrs_everything.high_on_life": "High On Life",
   "item.scxrs_everything.void_bubbler": "Void Bubbler",
   "tooltip.scxrs_everything.void_bubbler.1": "Hold right-click to puff. Put the fuel in your other hand to pick it",
   "tooltip.scxrs_everything.void_bubbler.2": "Shockite Crystal: high jumps, slow falling, night vision, healing",
@@ -133,6 +134,9 @@
   "subtitles.scxrs_everything.sin_boom": "The sky breaks",
   "subtitles.scxrs_everything.sin_charge": "Power gathers",
   "subtitles.scxrs_everything.sin_cut": "Thirty-seven cuts",
+  "subtitles.scxrs_everything.bubbler_light": "Lighter flicks",
+  "subtitles.scxrs_everything.bubbler_draw": "Bubbler bubbles",
+  "subtitles.scxrs_everything.bubbler_exhale": "Smoke blown out",
   "message.scxrs_everything.god_mode.on": "God mode ON. Nothing can kill you.",
   "message.scxrs_everything.god_mode.off": "God mode OFF."
 }
