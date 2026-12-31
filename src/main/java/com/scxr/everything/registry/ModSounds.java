@@ -19,6 +19,9 @@ public class ModSounds {
     public static final RegistryObject<SoundEvent> SIN_CHARGE = register("sin_charge");
     public static final RegistryObject<SoundEvent> SIN_CUT = register("sin_cut");
 
+    /** "What's your deal though!" */
+    public static final RegistryObject<SoundEvent> DOE_YELL = register("doe_yell");
+
     private static RegistryObject<SoundEvent> register(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ScxrsEverything.MODID, name)));
     }

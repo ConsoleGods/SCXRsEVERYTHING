@@ -24,5 +24,6 @@ public class ScxrsEverything {
         com.scxr.everything.registry.ModStructures.TYPES.register(bus);
         com.scxr.everything.registry.ModStructures.PIECES.register(bus);
         PipeSlopNetwork.register();
+        com.scxr.everything.doe.DoeNetwork.register();
     }
 }

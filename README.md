@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.5.0.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.6.0.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -17,7 +17,7 @@ Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.5.0.jar` into
 - **Static Staff**: right-click piercing lightning beam, sneak + right-click calls a real lightning strike.
 
 ## Boss: Lord Scxr, the 37th sin
-Sleeps under the dome of the **Scxr Cathedral**, a giant deepslate cathedral (89 x 113 blocks, towers about 95 high) that spawns randomly in the Scxr Realm. Find one with `/locate structure scxrs_everything:scxr_cathedral`. It has pews, choir stalls, side chapels, stained glass, a glass dome, climbable bell towers, an organ with 37 pipes and loot chests.
+Sleeps under the dome of the **Scxr Cathedral**, a giant deepslate cathedral (89 x 121 blocks, towers about 95 high) that is very rare in the Scxr Realm: expect a few thousand blocks between them. Doe sells a compass that points to one. Find one with `/locate structure scxrs_everything:scxr_cathedral`. It has pews, choir stalls, side chapels, stained glass, a glass dome, climbable bell towers, an organ with 37 pipes and loot chests.
 
 1000 health. Rune circles, the Execution Dash and the Event Horizon kill in one hit, but all of them show where they land first. The fight goes:
 1. **Calm**.
@@ -87,3 +87,8 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.5.0.j
 - Lord Scxr has new stages: healing with the Blood Bubbler, GG FREAKING SCXR and Scxrity angrity, with shadow wolves, lightning, new sounds and his own battle music.
 - New giant Scxr Cathedral. Old arenas you already found stay as they are; new ones appear in unexplored chunks.
 - New item: Blood Bubbler. New command: GodMode.
+
+## 1.6.0
+- **Doe**: one of him turns up in every overworld village, also in villages you already explored. Right-click him to talk. He has four deals a day: some things for sale, one thing he wants to buy, and always a compass that points to the nearest Scxr Cathedral. You can haggle up to three times per deal, but it can go wrong. If a deal fails (you say no, push too hard or can't pay) he yells "what's your deal though!" and won't trade for 20 seconds. Nothing in survival can kill him.
+- Cathedrals are now very rare, only stand on flat ground, and have a paved entrance.
+- Fixed in the cathedral: holes in the walls and around the slanted windows, broken windows behind the altar, floating lamps and blocks, banners and crystals that fell off, side doors that led outside, strange trenches in the ground next to it. The angel statues look like angels now. Cathedrals you already explored keep their old look.
