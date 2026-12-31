@@ -1,6 +1,6 @@
 # SCXRs Everything (Forge 1.20.1)
 
-Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.6.0.jar` into your `mods` folder.
+Requires Minecraft 1.20.1 and Forge 47.x. Drop `scxrs_everything-1.6.1.jar` into your `mods` folder.
 
 ## Progression
 1. Mine **Scxrite Ore** (Overworld y -48..48, and common in the Scxr Realm) and smelt Raw Scxrite into Scxrite Ingots.
@@ -58,7 +58,7 @@ Neon Plains, Storm Forest, Volt Desert.
 `/scxrity x2026 x12 x30 GodMode 1` makes you immortal, also in survival. `0` turns it off. It stays on after you log out. Works in your own single-player world even with cheats off; on a server it needs op.
 
 ## Building from source
-JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.5.0.jar`; `./gradlew runClient` launches a dev client.
+JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-<version>.jar`; `./gradlew runClient` launches a dev client.
 
 ## 1.1.0
 - The sun is replaced by an animated black hole (event horizon, photon ring, spinning accretion disk). Client-side, works in the Overworld and the Scxr Realm.
@@ -93,3 +93,6 @@ JDK 17 required. `./gradlew build` produces `build/libs/scxrs_everything-1.5.0.j
 - **High On Life** (by ConsoleGods): smoking a bubbler gives a one minute rainbow trip. The "Distortion Effects" slider turns down the wobble. Both bubblers also have new sounds and a proper smoking pose.
 - Cathedrals are now very rare, only stand on flat ground, and have a paved entrance.
 - Fixed in the cathedral: holes in the walls and around the slanted windows, broken windows behind the altar, floating lamps and blocks, banners and crystals that fell off, side doors that led outside, strange trenches in the ground next to it. The angel statues look like angels now. Cathedrals you already explored keep their old look.
+
+## 1.6.1
+- Doe has a new voice for his yell.

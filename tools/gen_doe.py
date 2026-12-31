@@ -1,5 +1,5 @@
 """1.6.0: Doe, the dealer who lives in every village: skin, voice, dialogue."""
-import ctypes, json, math, os, subprocess, wave
+import json, math, os, subprocess
 import numpy as np
 from gen_boss_textures import Tex, faces, lerp, hexc, save, ROOT, S
 M = "scxrs_everything"; rng = np.random.default_rng(12)
@@ -100,30 +100,12 @@ def skin():
         for k in (.25, .7): t.fill(x+w*k, y+1.8, .9, 1.4, GOLD, 8)
     allf(t, 110, 50, 1, 1.4, 3, hexc("2c1510"))
     save(t.image(), "entity/doe")
-# ------------------------------------------------------------------ voice: a synthetic voice, sped up, pitched and driven hard
-def speak(text, rate, pitch, rng_, voice=b"en-us"):
-    import espeakng_loader as e
-    lib = ctypes.CDLL(e.get_library_path()); sr = lib.espeak_Initialize(2, 0, str(e.get_data_path()).encode(), 0); out = []
-    CB = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.POINTER(ctypes.c_short), ctypes.c_int, ctypes.c_void_p)
-    def cb(w, n, ev):
-        if w and n: out.append(np.ctypeslib.as_array(w, (n,)).copy())
-        return 0
-    c = CB(cb); lib.espeak_SetSynthCallback(c); print("voice", lib.espeak_SetVoiceByName(voice))
-    for k, v in ((1, rate), (2, 200), (3, pitch), (4, rng_)): lib.espeak_SetParameter(k, v, 0)
-    b = text.encode(); lib.espeak_Synth(b, len(b)+1, 0, 0, 0, 1, None, None); lib.espeak_Synchronize()
-    return np.concatenate(out).astype(float)/32768, sr
+# ------------------------------------------------------------------ voice: a recording (ElevenLabs voice "Victor", supplied by the owner), only trimmed and levelled
 def voice():
-    x, sr = speak("What's your DEAL, though!", 150, 62, 95)
-    nz = np.nonzero(np.abs(x) > .01)[0]; x = x[nz[0]:nz[-1]+1]; n = len(x); t = np.arange(n)/sr
-    x = np.interp(np.arange(0, n, 1.0)*1.0, np.arange(n), x)
-    x /= np.abs(x).max(); X = np.fft.rfft(x); fr = np.fft.rfftfreq(len(x), 1/sr); X *= 1/(1+(160/np.maximum(fr, 1))**4)*(1+1.6*np.exp(-((fr-2600)/1300)**2)); x = np.fft.irfft(X, len(x)); x /= np.abs(x).max()
-    env = np.sqrt(np.convolve(x*x, np.ones(int(.02*sr))/int(.02*sr), "same"))+.05; x = x/env**.55                # squash like a shout
-    x = np.tanh(2.2*x/np.abs(x).max())
-    y = np.concatenate([x, np.zeros(int(.45*sr))])                                                             # slap echo off the houses
-    for d, g in ((.09, .22), (.19, .12), (.31, .06)): k = int(d*sr); y[k:k+len(x)] += x*g
-    y *= .89/np.abs(y).max()
-    with wave.open("/tmp/doe.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((y*32767).astype(np.int16).tobytes())
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "/tmp/doe.wav", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "5", ROOT+"/sounds/doe_yell.ogg"], check=True); print("yell %.2fs" % (len(y)/sr))
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice", "doe_yell.mp3")
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    # mono on purpose: Minecraft only plays mono sounds from a place in the world
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", trim+",volume=1.5dB,alimiter=limit=0.89:level=false,afade=t=in:d=0.005,apad=pad_dur=0.05", "-ac", "1", "-ar", "44100", "-map_metadata", "-1", "-c:a", "libvorbis", "-q:a", "6", ROOT+"/sounds/doe_yell.ogg"], check=True)
 # ------------------------------------------------------------------ text
 D = "doe."+M+"."
 L = {"entity."+M+".doe": "Doe", "item."+M+".doe_spawn_egg": "Doe Spawn Egg", "subtitles."+M+".doe_yell": "Doe yells",
